@@ -45,8 +45,19 @@ El build comprueba TypeScript y genera `dist/`. Preview sirve esa compilación; 
 
 ## Documentación
 
-Consultar el [índice unificado de docs_2](docs_2/README.md) para alcance, reglas, arquitectura C4, flujos, API, tecnologías, pruebas y operación de SyncPassWeb.
+La documentación principal adaptada a web está en `docs/`:
 
-La documentación incluye [Browser Mode y reportes](docs_2/TESTING_AND_LIMITATIONS.md), [vistas y backlog](docs_2/VIEWS_AND_BACKLOG.md) y modelos C4 C1–C3 en [arquitectura](docs_2/ARCHITECTURE.md). Para ejecutar Chromium, instalarlo antes con `npx playwright install chromium`. El prototipo Figma y el ensayo operativo contra EC2 se identifican como pendientes.
+- [Alcance y requisitos](docs/01_SCOPE_AND_REQUIREMENTS.md).
+- [Reglas de negocio](docs/02_BUSINESS_RULES.md).
+- [Casos de uso y flujos](docs/03_USE_CASES_AND_FLOWS.md).
+- [Arquitectura C4 C1–C3](docs/ARCHITECTURE.md).
+- [Flujo de datos](docs/DATA_FLOW.md).
+- [Base de datos y almacenamiento](docs/DATABASE.md).
+- [Contratos y seguridad de la API](docs/API_ENDPOINTS.md).
+- [Sistema de diseño y Atomic Design](docs/DESIGN_SYSTEM.md).
 
-La documentación describe la entrega funcional. Utilizar datos ficticios o anonimizados en demostraciones, sin publicar tokens, contraseñas ni claves.
+El [índice complementario de docs_2](docs_2/README.md) reúne tecnologías, IA, pruebas, vistas/backlog, ejecución/despliegue, Gitflow, Figma, caso, prompts y evidencias.
+
+Para ejecutar Chromium, instalarlo antes con `npx playwright install chromium`; ver [Browser Mode y reportes](docs_2/TESTING_AND_LIMITATIONS.md). El prototipo Figma y el ensayo operativo contra EC2 se identifican como pendientes.
+
+La documentación describe la entrega funcional y distingue el código implementado de lo publicado o ensayado en producción. Utilizar datos ficticios o anonimizados en demostraciones, sin publicar tokens, contraseñas ni claves.

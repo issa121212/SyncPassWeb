@@ -34,7 +34,7 @@ No hay altura fija ni overflow oculto en la página de encuestas. Se evita scrol
 
 La carga, vacío, error, presencia pendiente y éxito son explícitos. Durante el guardado se deshabilitan los campos y el cambio de actividad. Los borradores se conservan por actividad en memoria mientras se permanece en la página. La respuesta del servidor y sus permisos tienen prioridad sobre una suposición de la interfaz.
 
-La validación automatizada de esta etapa usa jsdom y no demuestra medidas visuales, permisos de cámara reales ni comportamiento de teclado móvil. Browser Mode está incorporado con los límites de TESTING_AND_LIMITATIONS.md. Los modelos C4 están en ARCHITECTURE.md.
+La validación automatizada de esta etapa usa jsdom y no demuestra medidas visuales, permisos de cámara reales ni comportamiento de teclado móvil. Browser Mode está incorporado con los límites de ../docs_2/TESTING_AND_LIMITATIONS.md. Los modelos C4 están en ARCHITECTURE.md.
 
 ## Identidad visual y adaptación al navegador
 

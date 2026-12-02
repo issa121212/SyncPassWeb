@@ -2,7 +2,7 @@
 
 ## Contexto del caso
 
-[caso.md](caso.md) describe la gestión de actividades comunitarias con planillas dispersas, asistencia en papel, encuestas tardías y consolidación manual. Esto genera pérdida de evidencia, demoras y poca trazabilidad. SyncPassWeb adapta al navegador los procesos centrales de SyncPass Android y comparte su backend.
+[caso.md](../docs_2/caso.md) describe la gestión de actividades comunitarias con planillas dispersas, asistencia en papel, encuestas tardías y consolidación manual. Esto genera pérdida de evidencia, demoras y poca trazabilidad. SyncPassWeb adapta al navegador los procesos centrales de SyncPass Android y comparte su backend.
 
 Los actores son docente/coordinación, estudiante voluntario/recepción y participante/beneficiario. ADMIN es un rol técnico adicional. La solución es académica; usar datos ficticios o anonimizados.
 
@@ -39,7 +39,7 @@ No hay actualización push entre ambos clientes: refrescar o invalidar consultas
 
 No incluye CRUD de usuarios, recintos locales web, cancelación individual de inscripción, PWA/cola offline, analítica o exportaciones no definidas por el contrato. No se promete SLA, disponibilidad absoluta sin conexión ni impacto del negocio medido.
 
-El prototipo Figma no está acreditado por existir capturas. Más navegadores, cámara física, activación de canal web y ensayos de infraestructura siguen el [backlog verificable](VIEWS_AND_BACKLOG.md).
+El prototipo Figma no está acreditado por existir capturas. Más navegadores, cámara física, activación de canal web y ensayos de infraestructura siguen el [backlog verificable](../docs_2/VIEWS_AND_BACKLOG.md).
 
 ## Requerimientos funcionales y trazabilidad
 
@@ -56,7 +56,7 @@ El prototipo Figma no está acreditado por existir capturas. Más navegadores, c
 | RF-09 | Consultar respuestas de eventos autorizados                                   | Encuestas docente/ADMIN      |
 | RF-10 | Mostrar carga, vacío, error y éxito sin perder borrador ante rechazo          | Formularios y listados       |
 
-Casos de uso detallados: 03_USE_CASES_AND_FLOWS.md. Correspondencia visual y pendientes: VIEWS_AND_BACKLOG.md.
+Casos de uso detallados: 03_USE_CASES_AND_FLOWS.md. Correspondencia visual y pendientes: ../docs_2/VIEWS_AND_BACKLOG.md.
 
 ## Requerimientos no funcionales
 
@@ -69,8 +69,8 @@ Casos de uso detallados: 03_USE_CASES_AND_FLOWS.md. Correspondencia visual y pen
 | RNF-05 | Coherencia: validar contratos, bloquear doble envío, conservar borrador e invalidar consultas tras guardar          |
 | RNF-06 | Calidad reproducible: tests, cobertura delimitada, lint, formato y build; distinguir simulación de integración real |
 
-Los criterios no equivalen a una auditoría completa de accesibilidad o rendimiento de producción. Los resultados y límites están en TESTING_AND_LIMITATIONS.md.
+Los criterios no equivalen a una auditoría completa de accesibilidad o rendimiento de producción. Los resultados y límites están en ../docs_2/TESTING_AND_LIMITATIONS.md.
 
 ## Ejecución y publicación
 
-Vercel publica dist como SPA. El backend compartido se administra por separado en EC2. Variables públicas, callback, CORS y comprobación de rutas están en [RUN_AND_DEPLOYMENT.md](RUN_AND_DEPLOYMENT.md); el flujo de integración está en [GITFLOW.md](GITFLOW.md).
+Vercel publica dist como SPA. El backend compartido se administra por separado en EC2. Variables públicas, callback, CORS y comprobación de rutas están en [RUN_AND_DEPLOYMENT.md](../docs_2/RUN_AND_DEPLOYMENT.md); el flujo de integración está en [GITFLOW.md](../docs_2/GITFLOW.md).

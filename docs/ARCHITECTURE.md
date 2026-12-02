@@ -118,7 +118,7 @@ No existe Room, JPA, una base local de negocio ni cola offline en este contenedo
 - Capas visuales: `src/components/atoms`, `molecules`, `organisms`, `templates` y `src/pages`.
 - Comunicación: `src/hooks`, `src/services`, `src/clients` y `src/types`.
 - Backend de referencia: repositorio SyncPass, carpeta `Backend/`; no se copia aquí su implementación.
-- Evidencia y límites: [pruebas](TESTING_AND_LIMITATIONS.md) y [vistas/backlog](VIEWS_AND_BACKLOG.md).
+- Evidencia y límites: [pruebas](../docs_2/TESTING_AND_LIMITATIONS.md) y [vistas/backlog](../docs_2/VIEWS_AND_BACKLOG.md).
 
 ## Mapa de archivos y responsabilidades
 

@@ -87,4 +87,4 @@ Los hooks de React Query coordinan consultas y mutaciones; useState conserva sel
 
 AuthProvider expone la sesión OIDC. IdentityProvider traduce claims a nombre y capacidades de presentación mediante IdentityContext. QueryProvider aporta QueryClient y se recrea por sub, aislando la caché de cada cuenta. Un provider entrega un contexto a sus descendientes; no es un servidor ni valida por sí solo permisos de la API.
 
-La separación permite cambiar una pieza visual sin reescribir HTTP y probar reglas con datos controlados sin depender de EC2. Los detalles del backend Java no se presentan como librerías TypeScript: ver ARCHITECTURE.md y API_ENDPOINTS.md.
+La separación permite cambiar una pieza visual sin reescribir HTTP y probar reglas con datos controlados sin depender de EC2. Los detalles del backend Java no se presentan como librerías TypeScript: ver ../docs/ARCHITECTURE.md y ../docs/API_ENDPOINTS.md.

@@ -104,7 +104,7 @@ En AWS Academy se debe controlar el presupuesto. EC2, almacenamiento e IPv4 pued
 
 La API debe tener configurado el App Client web como cliente permitido y en ATTENDANCE_WEB_CLIENT_IDS, excluyendo el cliente Android. Mantener ATTENDANCE_GEO_MODE=ENFORCE para Android. La variable de excepción se define en el entorno del backend, no dentro de Cognito.
 
-La implementación de esa excepción en GitHub no demuestra que esté activa en EC2. Su activación y el ensayo con tokens reales siguen pendientes operativamente. No habilitar AUDIT para solucionar un rechazo web. Ver [contratos y reglas de canal](API_ENDPOINTS.md).
+La implementación de esa excepción en GitHub no demuestra que esté activa en EC2. Su activación y el ensayo con tokens reales siguen pendientes operativamente. No habilitar AUDIT para solucionar un rechazo web. Ver [contratos y reglas de canal](../docs/API_ENDPOINTS.md).
 
 ## Herramientas de pruebas
 

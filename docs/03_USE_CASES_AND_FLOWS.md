@@ -105,7 +105,7 @@ La captura no se presenta como ubicación comprobada. El cierre de cámara ocurr
 
 Las pruebas automatizadas usan Vitest, Testing Library, jsdom y un fetch controlado. Comprueban permisos y estados de la vista sin Cognito ni EC2 reales; la recepción cubre confirmación, reintento, errores, liberación de cámara y ausencia de éxito ficticio. Las pruebas de backend usan JWT sintéticos y no se suman a la cobertura React.
 
-Browser Mode y los modelos C4 están en TESTING_AND_LIMITATIONS.md y ARCHITECTURE.md; los límites de las comprobaciones reales siguen explícitos.
+Browser Mode y los modelos C4 están en ../docs_2/TESTING_AND_LIMITATIONS.md y ARCHITECTURE.md; los límites de las comprobaciones reales siguen explícitos.
 
 ## Diagnóstico de errores habituales
 
@@ -118,4 +118,4 @@ Browser Mode y los modelos C4 están en TESTING_AND_LIMITATIONS.md y ARCHITECTUR
 
 Una lista con datos de caché no demuestra conexión actual. La información recibida puede quedar visible junto al aviso de error.
 
-Guía operativa: [RUN_AND_DEPLOYMENT.md](RUN_AND_DEPLOYMENT.md). Los mensajes y estados no sustituyen las comprobaciones de permisos en el servidor.
+Guía operativa: [RUN_AND_DEPLOYMENT.md](../docs_2/RUN_AND_DEPLOYMENT.md). Los mensajes y estados no sustituyen las comprobaciones de permisos en el servidor.

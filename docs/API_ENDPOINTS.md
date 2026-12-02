@@ -144,7 +144,7 @@ Las claves de consultas son `attendance/eventId`, `personal-qr`, `survey-persona
 
 ## Pendiente de otras etapas
 
-`ATTENDANCE_WEB_CLIENT_IDS` se configura en el backend de EC2 usando los identificadores de App Clients definidos en Cognito; no es una variable que se configure dentro de Cognito. La activación y la comprobación con tokens reales siguen pendientes operativamente. Browser Mode y los modelos C4 ya se incorporan en la etapa 4, con los límites descritos en TESTING_AND_LIMITATIONS.md.
+`ATTENDANCE_WEB_CLIENT_IDS` se configura en el backend de EC2 usando los identificadores de App Clients definidos en Cognito; no es una variable que se configure dentro de Cognito. La activación y la comprobación con tokens reales siguen pendientes operativamente. Browser Mode y los modelos C4 ya se incorporan en la etapa 4, con los límites descritos en ../docs_2/TESTING_AND_LIMITATIONS.md.
 
 ## Ejemplos de gestión e inscripción
 
