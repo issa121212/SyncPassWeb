@@ -1,5 +1,5 @@
-import { canDeleteEvent, eventStateLabels } from '../../types/evento'
-import type { Evento } from '../../types/evento'
+import { canDeleteEvent, eventStateLabels } from '../../../types/evento'
+import type { Evento } from '../../../types/evento'
 import type { ReactNode } from 'react'
 export default function EventCard({
   event,

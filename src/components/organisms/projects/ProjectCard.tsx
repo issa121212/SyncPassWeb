@@ -1,5 +1,5 @@
-import { stateLabels } from '../../types/proyecto'
-import type { Proyecto } from '../../types/proyecto'
+import { stateLabels } from '../../../types/proyecto'
+import type { Proyecto } from '../../../types/proyecto'
 
 function projectDate(date: string | null): string {
   if (!date) return 'Sin definir'

@@ -33,6 +33,14 @@ export const modules = [
     description: 'Consulta las actividades en las que participas y su estado.',
     roles: ['PARTICIPANTE'],
   },
+  {
+    slug: 'encuestas',
+    title: 'Encuestas de actividades',
+    shortTitle: 'Encuestas',
+    icon: '▤',
+    description: 'Comparte tu experiencia o consulta las respuestas de tus eventos.',
+    roles: ['PARTICIPANTE', 'DOCENTE', 'ADMIN'],
+  },
 ] as const
 
 export type DashboardModule = (typeof modules)[number]

@@ -11,7 +11,18 @@
 
 ## Fuera de alcance
 
-No se altera la autorización del backend, los contratos públicos de API ni el flujo de Cognito. Tampoco se agregan Atomic Design ni encuestas: corresponden a la etapa 2.
+No se altera la autorización del backend, los contratos públicos de API ni el flujo de Cognito.
+
+## Implementado en la etapa 2
+
+- Componentes organizados en atoms, molecules, organisms y templates, reutilizando formularios y layout existentes.
+- Página protegida de encuestas con Wouter y navegación por capacidades.
+- Participante: consulta de presencia, recuperación de respuesta, creación/actualización, validación y conservación del borrador ante errores.
+- Docente responsable y ADMIN: consulta de respuestas autorizadas. Capacidades simultáneas para cuentas multirrol.
+- Tipos y cliente de encuestas con Zod, coordinación mediante hooks e invalidación de consultas relacionadas.
+- Diseño adaptable, etiquetas, foco, estados de carga/vacío/error/éxito y bloqueo de envíos simultáneos.
+
+La compatibilidad de recepción web sin GPS se resolverá en la etapa 3; Browser Mode y diagramas finales se completan en la etapa 4. No se despliega ni se modifica main en esta entrega.
 
 ## Despliegue
 

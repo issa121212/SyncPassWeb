@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { Link } from 'wouter'
-import { modules, canAccess } from '../../config/navigation'
-import type { ModuleSlug } from '../../config/navigation'
-import { useIdentity } from '../../auth/useIdentity'
+import { modules, canAccess } from '../../../config/navigation'
+import type { ModuleSlug } from '../../../config/navigation'
+import { useIdentity } from '../../../auth/useIdentity'
 
 export default function DashboardCards({
   title,

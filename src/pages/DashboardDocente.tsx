@@ -1,7 +1,7 @@
 import { useIdentity } from '../auth/useIdentity'
-import DashboardHeading from '../components/dashboard/DashboardHeading'
-import WelcomePanel from '../components/dashboard/WelcomePanel'
-import DashboardCards from '../components/dashboard/DashboardCards'
+import DashboardHeading from '../components/molecules/DashboardHeading'
+import WelcomePanel from '../components/molecules/WelcomePanel'
+import DashboardCards from '../components/organisms/dashboard/DashboardCards'
 
 export default function DashboardDocente() {
   const { name, roleLabel } = useIdentity()
@@ -18,7 +18,7 @@ export default function DashboardDocente() {
       />
       <DashboardCards
         title="Herramientas de coordinación"
-        sections={['proyectos', 'eventos', 'asistencias']}
+        sections={['proyectos', 'eventos', 'asistencias', 'encuestas', 'inscripciones']}
       />
     </>
   )

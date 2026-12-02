@@ -1,0 +1,63 @@
+# Casos de uso y flujos — etapa 2
+
+## Flujo compartido
+
+Docente crea → participante se inscribe → recepción registra → participante responde → docente consulta.
+
+La inscripción, la recepción y las encuestas son pasos distintos. El estado de presencia proviene del backend. La compatibilidad de recepción web sin GPS se resolverá en la etapa 3; no se afirma que el circuito completo se haya ensayado contra EC2 en esta etapa.
+
+## CU-01: responder una actividad
+
+Actor: participante con sesión vigente.
+
+1. Abre Encuestas desde el menú o el enlace de una inscripción con presencia.
+2. Selecciona una actividad inscrita o con presencia registrada. El enlace lleva a la sección; la actividad se elige explícitamente.
+3. La página consulta la asistencia personal. Si no existe o no está confirmada, explica la condición y ofrece comprobarla de nuevo.
+4. Con presencia confirmada, completa satisfacción, utilidad y comentario opcional.
+5. Envía. Los controles y la selección de actividad quedan bloqueados durante la operación.
+6. Tras recibir una respuesta válida, la página confirma el guardado y actualiza las consultas relacionadas.
+
+Alternativas: error de red, sesión, permisos o regla de negocio: mostrar el mensaje y conservar el borrador. No afirmar que se guardó si el servidor rechazó o devolvió datos incompatibles. Tras un error de conexión puede haberse procesado la solicitud: comprobar la respuesta al recuperar conexión; PUT actualiza la encuesta de la misma asistencia.
+
+## CU-02: recuperar y actualizar
+
+Actor: participante con una encuesta anterior.
+
+1. Elige la actividad.
+2. La encuesta incluida en la asistencia personal precarga sus puntuaciones y comentario.
+3. Cambia los campos y pulsa Actualizar respuesta.
+4. El servidor actualiza la encuesta asociada a su asistencia; la web confirma el resultado.
+
+Un borrador local por actividad tiene prioridad sobre la precarga mientras la página permanece montada para evitar sobrescribir una edición con una recarga de consultas. Al abandonar la página, la siguiente entrada vuelve a obtener la respuesta del servidor.
+
+## CU-03: consultar respuestas
+
+Actor: docente responsable o ADMIN.
+
+1. Abre Encuestas.
+2. El docente ve solo eventos pertenecientes a proyectos donde coincide su identificador de usuario con el responsable. ADMIN puede seleccionar los eventos del catálogo sin ese filtro.
+3. Selecciona uno y se solicita GET de encuestas del evento.
+4. La página muestra puntuaciones, comentarios y fecha recibidos. Si no hay respuestas, muestra un estado vacío.
+5. Puede actualizar la consulta. Si la API devuelve 403, se muestra el rechazo y no se presenta la información anterior como una consulta válida.
+
+## CU-04: cuenta multirrol
+
+Actor: cuenta que es participante y docente o ADMIN.
+
+La página ofrece tanto Mi respuesta como Respuestas del evento cuando ambas capacidades correspondan a la actividad seleccionada. El rol principal no oculta la capacidad secundaria. Guardar la respuesta personal actualiza también la lista visible de respuestas de ese evento.
+
+## Estados y casos borde
+
+- Carga: indicador accesible mientras se consultan eventos, permisos, asistencia o respuestas.
+- Vacío: ausencia de actividades elegibles o de respuestas del evento.
+- Error: red, 401/403, asistencia inexistente o contrato incompatible; no inventar datos.
+- Éxito: respuesta validada del servidor y consultas relacionadas invalidadas.
+- Cambio de actividad: borradores independientes dentro de la página; nunca precargar una respuesta de un evento distinto.
+- Recepción sin otra capacidad: no se monta el área de encuestas ni se solicitan datos de esa sección.
+- Navegación: `/app/encuestas` usa Wouter y conserva protección OIDC, títulos, foco del contenido principal y enlace de regreso al inicio.
+
+## Verificación realizada y pendiente
+
+Las pruebas automatizadas usan Vitest, Testing Library, jsdom y un fetch controlado. Comprueban permisos y estados de la vista sin Cognito ni EC2 reales. Se adaptaron las pruebas existentes por los cambios de rutas de componentes y navegación.
+
+La configuración definitiva de Browser Mode y las comprobaciones de navegador de la entrega se completan en la etapa 4. No se agregan diagramas finales en esta etapa.

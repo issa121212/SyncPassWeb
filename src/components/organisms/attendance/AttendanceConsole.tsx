@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
-import { useAttendance } from '../../hooks/useAttendance'
-import { qrError } from '../../types/asistencia'
-import type { Escaneo } from '../../types/asistencia'
-import type { Evento } from '../../types/evento'
-import { errorMessage } from '../../clients/http'
-import PageLoading from '../PageLoading'
+import { useAttendance } from '../../../hooks/useAttendance'
+import { qrError } from '../../../types/asistencia'
+import type { Escaneo } from '../../../types/asistencia'
+import type { Evento } from '../../../types/evento'
+import { errorMessage } from '../../../clients/http'
+import PageLoading from '../../atoms/PageLoading'
 import QrInput from './QrInput'
 export default function AttendanceConsole({
   event,
