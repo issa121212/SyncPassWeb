@@ -32,7 +32,7 @@ En la identidad funcional web ESTUDIANTE se normaliza como VOLUNTARIO/recepción
 }
 ```
 
-No envía `latitud`, `longitud`, `precisionMetros` ni `ubicacionEn`. `clientUuid` debe ser un UUID generado por el cliente y se reutiliza en cada reintento. `marcadoEn` es la fecha de captura; el servidor aplica sus propios límites de antigüedad.
+No envía `latitud`, `longitud`, `precisionMetros` ni `ubicacionEn`. `clientUuid` debe ser un UUID generado por el cliente y se reutiliza en cada reintento. `marcadoEn` es la fecha declarada por el cliente. El canal web autorizado retorna su decisión antes de las comprobaciones geográficas y temporales; no se afirma que valide la antigüedad de esa captura. Android sí aplica esos límites cuando hay una zona configurada y la política es ENFORCE.
 
 Respuesta 200 (`AsistenciaResponse`):
 
@@ -55,7 +55,7 @@ El cliente valida que `eventoId` coincida y que `esPresente` sea `true`; de lo c
 
 ### Canal web y geocerca
 
-- Android conserva la política `ENFORCE`: sin coordenadas, fuera de radio, con precisión insuficiente o ubicación antigua, la asistencia se rechaza con 422 y no se escribe presencia.
+- Android conserva la política `ENFORCE` en eventos con zona configurada: sin coordenadas, fuera de radio, con precisión insuficiente o ubicación antigua, la asistencia se rechaza con 422 y no se escribe presencia. Un evento sin zona sigue la decisión SIN_ZONA del backend.
 - El canal web se identifica con el `client_id` de un access token ya autenticado por Resource Server y una allowlist explícita (`ATTENDANCE_WEB_CLIENT_IDS`). No se confía en `Origin`, `User-Agent` ni un campo `WEB` del cuerpo.
 - En ese canal, el backend registra `validacion_geografica=WEB_NO_VERIFICADA` y `motivo_geografico=PRESENCIA_ASUMIDA_POR_RECEPCION`, sin inventar coordenadas.
 - `client_id` distingue un cliente OAuth, no demuestra que el programa se ejecute físicamente en un navegador ni la ubicación real del receptor o participante.
@@ -119,4 +119,4 @@ Las claves de consultas son `attendance/eventId`, `personal-qr`, `survey-persona
 
 ## Pendiente de otras etapas
 
-La activación de `ATTENDANCE_WEB_CLIENT_IDS` en Cognito/EC2, la comprobación con tokens reales de ambos clientes y Browser Mode pertenecen a la operación y a la etapa 4. No se generan diagramas C4 finales aquí.
+`ATTENDANCE_WEB_CLIENT_IDS` se configura en el backend de EC2 usando los identificadores de App Clients definidos en Cognito; no es una variable que se configure dentro de Cognito. La activación y la comprobación con tokens reales siguen pendientes operativamente. Browser Mode y los modelos C4 ya se incorporan en la etapa 4, con los límites descritos en TESTING_AND_LIMITATIONS.md.

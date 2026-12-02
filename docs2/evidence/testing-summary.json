@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-02",
+  "timezone": "America/Santiago",
+  "base_develop": "0e3c257b2e98df8221d742df49a84938c2b236fc",
+  "scope": "Frontend only. OIDC and API controlled; Chromium executes real UI and QR image decoding. No live EC2/Cognito/physical-camera test.",
+  "versions": {
+    "node": "v24.21.0",
+    "vitest": "5.0.5",
+    "playwright": "1.65.2"
+  },
+  "suites": {
+    "unit": {
+      "numTotalTests": 115,
+      "numPassedTests": 115,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    },
+    "browser": {
+      "numTotalTests": 7,
+      "numPassedTests": 7,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    }
+  },
+  "node_jsdom_coverage": {
+    "lines": {
+      "total": 745,
+      "covered": 527,
+      "skipped": 0,
+      "pct": 70.73
+    },
+    "statements": {
+      "total": 830,
+      "covered": 575,
+      "skipped": 0,
+      "pct": 69.27
+    },
+    "functions": {
+      "total": 290,
+      "covered": 196,
+      "skipped": 0,
+      "pct": 67.58
+    },
+    "branches": {
+      "total": 833,
+      "covered": 604,
+      "skipped": 0,
+      "pct": 72.5
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "coverage_excludes": ["src/main.tsx", "src/**/*.test.{ts,tsx}", "src/browser/**"],
+  "browser_viewport": {
+    "desktop": [1366, 900],
+    "mobile": [390, 844],
+    "screenshots": "Full content at scenario width; iframe height expanded temporarily for capture."
+  },
+  "commands": {
+    "npm run test:coverage": "passed; includes unit/jsdom suite",
+    "npm run test:browser": "passed",
+    "npm run build": "passed",
+    "npm run lint": "passed",
+    "npm run format:check": "passed",
+    "git diff --check": "passed"
+  }
+}

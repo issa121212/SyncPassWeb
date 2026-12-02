@@ -33,6 +33,8 @@ Los valores públicos de API y Cognito tienen configuración predeterminada. Par
 
 ```powershell
 npm test
+npm run test:browser
+npm run test:coverage
 npm run lint
 npm run format:check
 npm run build
@@ -44,5 +46,7 @@ El build comprueba TypeScript y genera `dist/`. Preview sirve esa compilación; 
 ## Documentación
 
 Consultar el [índice actual de docs2](docs2/README.md) para las etapas de Wouter, Atomic Design, encuestas y recepción web. El [índice de docs](docs/README.md) conserva la documentación histórica del proyecto.
+
+La etapa 4 añade [Browser Mode y reportes](docs2/TESTING_AND_LIMITATIONS.md), [vistas y backlog](docs2/VIEWS_AND_BACKLOG.md) y modelos C4 C1–C3 en [arquitectura](docs2/ARCHITECTURE.md). Para ejecutar Chromium, instalarlo antes con `npx playwright install chromium`. El prototipo Figma y el ensayo operativo contra EC2 se identifican como pendientes.
 
 La documentación describe la entrega funcional. Utilizar datos ficticios o anonimizados en demostraciones, sin publicar tokens, contraseñas ni claves.

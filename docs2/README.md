@@ -1,4 +1,4 @@
-# SyncPassWeb — etapas 1 a 3
+# SyncPassWeb — etapas 1 a 4
 
 Esta carpeta documenta la evolución de SyncPassWeb en cuatro etapas. Conserva `docs/` como documentación histórica; este índice describe la secuencia actual.
 
@@ -20,6 +20,11 @@ Documentos:
 - `DATABASE.md`: PostgreSQL compartido y almacenamiento real del navegador.
 - `TECHNOLOGIES.md`: stack y conceptos TypeScript/React.
 - `AI_WORKFLOW.md`: trabajo verificable con IA y límites de la evidencia.
+- `TESTING_AND_LIMITATIONS.md`: Browser Mode, comandos, reportes, cobertura y límites.
+- `VIEWS_AND_BACKLOG.md`: matriz de vistas, capturas implementadas y pendientes.
+- `FIGMA_PROMPT.md`: solicitud preparada para el prototipo todavía pendiente.
+
+Los modelos C4 C1, C2 y C3 se encuentran en `ARCHITECTURE.md`, adaptados al frontend web y al backend compartido. No se agrega un archivo paralelo de arquitectura o alcance en español.
 
 ## Validación de la etapa 3
 
@@ -29,4 +34,15 @@ El frontend se verificó con fetch controlado y jsdom: `npm test` ejecutó 12 ar
 
 La verificación del backend fusionado hasta PR #24 registró 62 casos JUnit: 0 fallos, 0 errores y 5 omitidos por requerir PostgreSQL/Docker. Esos resultados no se suman a la cobertura React ni se presentan como integración PostgreSQL aprobada.
 
-Las comprobaciones no constituyen un ensayo real de Cognito, API Gateway, cámara física ni recepción en EC2. La activación de `ATTENDANCE_WEB_CLIENT_IDS`, la prueba con tokens reales de Android y web, y Browser Mode quedan como operación y etapa 4. No se modifican `main`, Cognito ni EC2 desde esta entrega.
+Las comprobaciones de esa etapa no constituyen un ensayo real de Cognito, API Gateway, cámara física ni recepción en EC2.
+
+## Cierre técnico de la etapa 4
+
+Se incorporan Vitest Browser Mode con Playwright/Chromium, un informe HTML, cobertura V8 del conjunto Node/jsdom, modelos C4 y matriz de trazabilidad con 14 capturas de código real. La etapa parte de develop después de la fusión de la etapa 3; no incorpora trabajo local de otras secuencias.
+
+- Node/jsdom: 115 pruebas aprobadas.
+- Chromium: 7 recorridos aprobados, incluido QR real por imagen y colaboración entre actores con API controlada.
+- Cobertura Node/jsdom: 70,73 % de líneas; ver denominadores y exclusiones en TESTING_AND_LIMITATIONS.md.
+- Build, lint y formato comprobados; resultados reproducibles en los scripts de package.json y en evidence/testing-summary.json.
+
+Queda como operación pendiente activar o comprobar `ATTENDANCE_WEB_CLIENT_IDS` en el backend y ensayar tokens reales Android/web, cámara física y login/recarga en Vercel. Figma sigue pendiente y se distingue de las capturas de implementación. No se modifica `main`, Cognito o EC2 ni se despliega desde esta entrega.

@@ -2,19 +2,20 @@
 
 ## Stack de la aplicación web
 
-| Área           | Tecnología                                                               |
-| -------------- | ------------------------------------------------------------------------ |
-| UI             | React 19, React DOM 19                                                   |
-| Lenguaje/build | TypeScript (~7), Vite 8, Node.js ≥ 22.12                                 |
-| Navegación     | Wouter                                                                   |
-| Datos y caché  | TanStack React Query 5                                                   |
-| Contratos      | Zod 4 (validación de entradas y respuestas)                              |
-| Autenticación  | `oidc-client-ts` y `react-oidc-context` con Authorization Code + PKCE    |
-| Estilos        | Tailwind CSS 4 y `prettier-plugin-tailwindcss`                           |
-| QR             | `@zxing/browser` (carga diferida) y `qrcode.react` para el QR personal   |
-| Formularios    | `react-hook-form` y `@hookform/resolvers` donde aplica                   |
-| Pruebas        | Vitest 5, Testing Library, jsdom                                         |
-| Calidad        | oxlint (`--deny-warnings`), Prettier, `tsc -b` dentro de `npm run build` |
+| Área           | Tecnología                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| UI             | React 19, React DOM 19                                                                     |
+| Lenguaje/build | TypeScript (~7), Vite 8, Node.js ≥ 22.12                                                   |
+| Navegación     | Wouter                                                                                     |
+| Datos y caché  | TanStack React Query 5                                                                     |
+| Contratos      | Zod 4 (validación de entradas y respuestas)                                                |
+| Autenticación  | `oidc-client-ts` y `react-oidc-context` con Authorization Code + PKCE                      |
+| Estilos        | Tailwind CSS 4 y `prettier-plugin-tailwindcss`                                             |
+| QR             | `@zxing/browser` (carga diferida) y `qrcode.react` para el QR personal                     |
+| Formularios    | `react-hook-form` y `@hookform/resolvers` donde aplica                                     |
+| Pruebas        | Vitest 5, Testing Library, jsdom, Browser Mode, Playwright/Chromium y vitest-browser-react |
+| Reportes       | @vitest/ui para informe HTML y @vitest/coverage-v8 para cobertura Node/jsdom               |
+| Calidad        | oxlint (`--deny-warnings`), Prettier, `tsc -b` dentro de `npm run build`                   |
 
 El backend es una API Java/Spring Boot de otro repositorio (SyncPass); aquí solo se consumen sus endpoints.
 
@@ -44,4 +45,4 @@ El backend es una API Java/Spring Boot de otro repositorio (SyncPass); aquí sol
 
 ## Fuera de alcance
 
-No se usa MVVM de Android, ni una base de datos local web, ni una cola de sincronización offline. La cobertura, Browser Mode y los diagramas finales pertenecen a la etapa 4.
+No se usa MVVM de Android, ni una base de datos local web, ni una cola de sincronización offline. La etapa 4 incorpora cobertura, Browser Mode y modelos C4. Las nuevas dependencias de pruebas son de desarrollo: no forman parte del bundle de producción ni cambian los clientes fetch de la aplicación.

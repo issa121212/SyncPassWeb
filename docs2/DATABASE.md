@@ -4,7 +4,7 @@
 
 SyncPassWeb no ejecuta una base de datos propia. La aplicación web y SyncPass Android consumen la misma API (`fs2-api`), desplegada en EC2 detrás de Nginx y API Gateway, que persiste en un PostgreSQL compartido. Room y la cola offline pertenecen únicamente a Android; el navegador no replica esa base local.
 
-El esquema se versiona con Flyway en el repositorio SyncPass (`Backend/src/main/resources/db/migration`). Las migraciones aplicadas son `V1` a `V6`. La aplicación web no crea, migra ni modifica el esquema: solo usa los endpoints HTTP existentes.
+El esquema se versiona con Flyway en el repositorio SyncPass (`Backend/src/main/resources/db/migration`), que incluye las migraciones `V1` a `V6`. La etapa 4 no consulta el historial de migraciones de la instancia viva. La aplicación web no crea, migra ni modifica el esquema: solo usa los endpoints HTTP existentes.
 
 ## Tablas relevantes
 
