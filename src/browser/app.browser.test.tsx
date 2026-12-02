@@ -25,7 +25,7 @@ const capture = async (name: string) => {
     Math.min(3000, Math.max(height, document.documentElement.scrollHeight)),
   )
   await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-  await page.screenshot({ path: `../../docs2/evidence/views/${name}.png` })
+  await page.screenshot({ path: `../../docs_2/evidence/views/${name}.png` })
   await page.viewport(width, height)
 }
 beforeEach(async () => {

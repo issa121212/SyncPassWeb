@@ -119,3 +119,26 @@ No existe Room, JPA, una base local de negocio ni cola offline en este contenedo
 - Comunicación: `src/hooks`, `src/services`, `src/clients` y `src/types`.
 - Backend de referencia: repositorio SyncPass, carpeta `Backend/`; no se copia aquí su implementación.
 - Evidencia y límites: [pruebas](TESTING_AND_LIMITATIONS.md) y [vistas/backlog](VIEWS_AND_BACKLOG.md).
+
+## Mapa de archivos y responsabilidades
+
+| Ruta            | Responsabilidad                                                          |
+| --------------- | ------------------------------------------------------------------------ |
+| src/main.tsx    | StrictMode, AppErrorBoundary y AuthProvider; monta App sin BrowserRouter |
+| src/App.tsx     | Wouter, rutas públicas/privadas y lazy/Suspense                          |
+| src/auth/       | OIDC, identidad, expiración, roles, retorno seguro y logout              |
+| src/pages/      | Dashboards y composición de páginas de negocio                           |
+| src/components/ | Atoms, molecules, organisms y templates reutilizables                    |
+| src/providers/  | QueryClient y límite de caché por cuenta                                 |
+| src/hooks/      | Coordinación de consultas, mutaciones y navegación                       |
+| src/clients/    | Fetch autenticado y cliente de encuestas                                 |
+| src/services/   | Adaptadores de proyectos/eventos/recepción y lector QR                   |
+| src/types/      | Request/Response, esquemas Zod y transformación de formularios           |
+| src/config/     | URLs públicas y navegación por capacidades                               |
+| src/index.css   | Tokens Tailwind, foco y movimiento reducido                              |
+
+## Organización del backend compartido
+
+La implementación oficial está en Backend/ del repositorio SyncPass; fs2-api es su nombre funcional. Es un monolito Spring Boot por capas, no un servidor embebido en Vercel. controller recibe HTTP; dto define contratos; service contiene casos de uso y transacciones; repository accede mediante JPA; model define entidades; domain expresa errores de negocio; mapper convierte datos sin consultas; exception traduce errores a HTTP; security/config verifica JWT y configura CORS/OpenAPI; integration conecta con Cognito.
+
+EventoService concentra CRUD/catálogo; InscripcionService maneja inscripción; AsistenciaService maneja recepción; EventoConsultaService compone proyecciones; EncuestaService gestiona encuestas. Swagger/OpenAPI pertenece al backend. Esta descripción no afirma que el JAR de EC2 ya corresponda a la última revisión de GitHub.

@@ -55,7 +55,7 @@ Para servir el informe de navegador generado:
 npx vite preview --outDir reports/browser --port 4174 --strictPort
 ```
 
-Abrir http://localhost:4174/. Estos reportes son archivos generados, ignorados por Git. Se conserva un [resumen verificable](evidence/testing-summary.json) y las [capturas de vistas](VIEWS_AND_BACKLOG.md) en docs2. Las capturas se regeneran al ejecutar Browser Mode con datos controlados; no son mockups de Figma.
+Abrir http://localhost:4174/. Estos reportes son archivos generados, ignorados por Git. Se conserva un [resumen verificable](evidence/testing-summary.json) y las [capturas de vistas](VIEWS_AND_BACKLOG.md) en docs_2. Las capturas se regeneran al ejecutar Browser Mode con datos controlados; no son mockups de Figma.
 
 ## Resultados registrados
 
@@ -103,3 +103,28 @@ Las capturas de página completa conservan el ancho del escenario y amplían tem
 - El prototipo Figma y su enlace final siguen pendientes. Hay un prompt y una matriz que los distinguen de las capturas implementadas.
 
 No se modifica main ni se fusiona automáticamente. El cierre de esta etapa significa que código de pruebas y documentación están preparados para revisión; no convierte los pendientes operativos en pruebas realizadas.
+
+## Lista de comprobación manual contra el entorno real
+
+La siguiente guía integra las comprobaciones de la documentación anterior como tareas de ensayo, no como resultados de esta consolidación:
+
+1. Entrar como docente: verificar dashboard, proyectos, eventos y recepción.
+2. Crear un proyecto y evento ficticios, editarlos y refrescar.
+3. Probar otro docente: el backend debe impedir modificar recursos ajenos.
+4. Entrar como participante: no debe poder usar gestión aunque intente la ruta o petición HTTP.
+5. Inscribirse y comprobar que presencia sigue separada.
+6. Mostrar QR; con receptor autorizado, seleccionar el evento y leer código por cámara/imagen.
+7. Confirmar asistencia y refrescar ambos clientes. Verificar que no se marque otro evento.
+8. Reintentar captura y comprobar ausencia de duplicados. Probar QR vinculado a otro evento.
+9. Rechazar cámara o usar PC sin cámara y comprobar alternativa por imagen.
+10. Cancelar un evento de prueba mediante edición; probar restricciones de eliminación sin borrar información real.
+11. Interrumpir API y comprobar mensajes, formularios conservados y ausencia de éxito ficticio.
+12. Probar móvil/escritorio, teclado, foco, diálogos, recarga directa y cierre de sesión.
+
+Utilizar datos ficticios y confirmar acciones destructivas sobre registros temporales identificados.
+
+Agregar al recorrido responder/actualizar una encuesta con presencia y consultar sus puntuaciones como docente/ADMIN; probar 401/403 y conservación de borrador. El flujo real y la activación de recepción web siguen el backlog. El índice mantiene resultados actuales; las cifras históricas anteriores permanecen consultables en Git.
+
+## Límites de producto conservados
+
+No hay Room, cola offline, PWA, CRUD de recintos web, administración completa de usuarios, cancelación individual de inscripción o actualización push entre clientes. El QR personal no tiene firma/caducidad; la protección depende de autenticación y receptor autorizado. La caché no es un respaldo. La disponibilidad depende también del laboratorio e infraestructura y no acredita un SLA propio.

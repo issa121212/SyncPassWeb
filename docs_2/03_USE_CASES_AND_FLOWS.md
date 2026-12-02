@@ -1,10 +1,40 @@
-# Casos de uso y flujos — etapas 2 y 3
+# Casos de uso, flujos y guía de uso
 
 ## Flujo compartido
 
 Docente crea → participante se inscribe → recepción registra → participante responde → docente consulta.
 
 La inscripción, la recepción y las encuestas son pasos distintos. El estado de presencia proviene del backend. La etapa 3 integra la recepción web sin GPS mediante una excepción de canal en el backend; no se afirma que el circuito completo se haya ensayado contra Cognito o EC2 reales.
+
+## Acceso y tareas de coordinación
+
+### Iniciar y cerrar sesión
+
+Abrir la raíz, pulsar Continuar con Cognito y autenticarse con una cuenta de prueba. El callback vuelve al área correspondiente. Una sesión ya abierta en Cognito puede evitar que vuelva a pedir contraseña.
+
+El saludo usa name, luego given_name/email y finalmente Usuario. No utiliza el sub como nombre. Cerrar sesión mediante el botón de la interfaz para limpiar la sesión y gestionar la salida de Cognito. No basta cambiar de URL para cambiar de usuario.
+
+### Crear o modificar un proyecto
+
+Entrar a Proyectos desde coordinación, crear un registro con nombre y datos del contrato y guardar. Para editar, abrir la acción de la tarjeta. Eliminar exige confirmación y se rechaza si hay eventos asociados. Una cuenta que no es responsable ni ADMIN no puede modificarlo.
+
+### Crear, editar o cancelar un evento
+
+Seleccionar un proyecto administrable por nombre, completar fecha y hora separadas, cupos y ubicación opcional y guardar. La edición precarga datos. Cambiar de proyecto requiere permisos sobre ambos. Cancelar se realiza editando el estado a CANCELADO; eliminar requiere confirmación y ausencia de historial incompatible. Un rechazo conserva el formulario y su borrador.
+
+Los formularios web utilizan controles nativos y diseño adaptable: no son el editor Android de tres pasos. El docente también dispone de consulta de encuestas y recepción según sus permisos; ADMIN comparte el dashboard de coordinación.
+
+### Inscribirse y mostrar el QR
+
+El participante entra a Eventos, elige una actividad habilitada y se inscribe. En Mis inscripciones consulta el estado de presencia y muestra su QR a recepción. No hay automarcación ni cancelación individual de inscripción en la entrega. El dashboard incluye Eventos, Inscripciones y Encuestas.
+
+### Usar web y teléfono juntos
+
+Si el PC no tiene cámara, iniciar participante en la web y mostrar su QR. En el teléfono, entrar en Android como voluntario o docente responsable, abrir el evento correcto y escanear. Ambos clientes deben consumir la misma API.
+
+La credencial personal `ESTUDIANTE_<id>` se aplica al evento seleccionado por recepción. El prefijo es histórico; su titular debe ser un participante. El QR Android vinculado `SYNC_PASS:ASISTENCIA:<eventoId>:<usuarioId>` se valida contra el evento de destino y se rechaza si es otro.
+
+No hace falta inscribirse manualmente antes de todo escaneo: el servidor puede crear la inscripción si hay cupos y el estado lo permite.
 
 ## CU-01: responder una actividad
 
@@ -75,4 +105,17 @@ La captura no se presenta como ubicación comprobada. El cierre de cámara ocurr
 
 Las pruebas automatizadas usan Vitest, Testing Library, jsdom y un fetch controlado. Comprueban permisos y estados de la vista sin Cognito ni EC2 reales; la recepción cubre confirmación, reintento, errores, liberación de cámara y ausencia de éxito ficticio. Las pruebas de backend usan JWT sintéticos y no se suman a la cobertura React.
 
-La configuración definitiva de Browser Mode y las comprobaciones de navegador de la entrega se completan en la etapa 4. No se agregan diagramas finales en esta etapa.
+Browser Mode y los modelos C4 están en TESTING_AND_LIMITATIONS.md y ARCHITECTURE.md; los límites de las comprobaciones reales siguen explícitos.
+
+## Diagnóstico de errores habituales
+
+- 401: sesión/token no válido para API; cerrar sesión y volver a entrar.
+- 403: rol insuficiente o proyecto ajeno.
+- 409: historial o relaciones impiden la operación.
+- 422: evento cerrado, cupo agotado u otra regla del negocio.
+- Sin cámara: usar una imagen del QR o escanear desde otro dispositivo.
+- Sin servidor: no se confirma la escritura; refrescar después de recuperar el servicio.
+
+Una lista con datos de caché no demuestra conexión actual. La información recibida puede quedar visible junto al aviso de error.
+
+Guía operativa: [RUN_AND_DEPLOYMENT.md](RUN_AND_DEPLOYMENT.md). Los mensajes y estados no sustituyen las comprobaciones de permisos en el servidor.

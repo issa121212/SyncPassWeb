@@ -2,7 +2,7 @@
 
 Este archivo es una solicitud para un trabajo pendiente. No acredita que el prototipo exista ni que la IA haya ejecutado Figma.
 
-> Diseña un prototipo de SyncPassWeb basado en las capturas implementadas de docs2/evidence/views y en VIEWS_AND_BACKLOG.md. Conserva la identidad visual actual: Tailwind, fondo claro, tonos azul grisáceo, tarjetas redondeadas, foco visible y controles cómodos. No inventes módulos, permisos ni estadísticas.
+> Diseña un prototipo de SyncPassWeb basado en las capturas implementadas de docs_2/evidence/views y en VIEWS_AND_BACKLOG.md. Conserva la identidad visual actual: Tailwind, fondo claro, tonos azul grisáceo, tarjetas redondeadas, foco visible y controles cómodos. No inventes módulos, permisos ni estadísticas.
 >
 > Crea versiones de escritorio y móvil para login, inicio docente/ADMIN, inicio participante, inicio estudiante/recepción, proyectos y su formulario compartido, eventos y su formulario compartido, inscripciones/QR, recepción por cámara o imagen, encuesta personal y consulta del docente. Representa una cuenta multirrol con ambas capacidades de encuesta. Incluye sección restringida y estados de carga, vacío, error, presencia pendiente y éxito.
 >

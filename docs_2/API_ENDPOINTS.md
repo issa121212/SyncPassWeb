@@ -2,12 +2,23 @@
 
 Los contratos se contrastaron con `Backend/src/main/java/com/duoc/cursos/controller/EventoController.java`, `UsuarioController.java`, `dto/ApiDtos.java`, `service/AsistenciaService.java`, `service/AttendanceLocationPolicy.java`, `security/CognitoAccessTokenValidator.java` y `config/SecurityConfig.java` del repositorio SyncPass. La recepción web sin GPS corresponde al backend fusionado hasta PR #24; este frontend no modifica ese backend.
 
+## Autenticación y cliente HTTP
+
+auth/config.ts configura OIDC: Authorization Code, PKCE habilitado, scope openid, sin client secret y sin consulta adicional userInfo. El issuer es el del user pool; el dominio de login es otro endpoint. Los clientes Android y web son distintos dentro del mismo pool.
+
+El usuario OIDC y el estado temporal se guardan en sessionStorage mediante WebStorageStateStore. La renovación silenciosa está habilitada en la biblioteca; su resultado depende de tokens y configuración Cognito. Si falla, la app gestiona la sesión y puede requerir autenticación nueva. No es una sesión cifrada mediante Keystore como Android. sessionStorage es accesible a JavaScript del mismo origen; no protege frente a XSS.
+
+onSigninCallback limpia parámetros temporales y recupera una ruta de retorno controlada. RequireAuth protege navegación autenticada. Los roles del navegador determinan presentación; Spring Security valida criptográficamente firma, issuer, expiración, token_use y client_id del access token. El ID token se utiliza para identidad visible, no para autorizar la API.
+
+clients/http.ts utiliza fetch con Authorization Bearer, Accept JSON y Content-Type cuando hay cuerpo. No envía cookies (`credentials: omit`), rechaza redirecciones y limita rutas a `/api/`. Combina cancelación externa con timeout de 20 segundos.
+
+Un DELETE 204 no intenta leer JSON. ApiError conserva status y errores por campo. Los 5xx se muestran con un mensaje genérico, sin detalles internos. Zod valida las respuestas antes de utilizarlas. No hay reintentos automáticos de escrituras que puedan duplicar acciones.
+
 ## Endpoints utilizados
 
 | Método y ruta                                 | Uso                                                                 | Acceso                                                                  |
 | --------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | GET `/api/eventos`                            | Seleccionar actividades y conocer inscripción/presencia del usuario | Sesión activa                                                           |
-| GET `/api/eventos/{id}`                       | Consultar un evento y sus contadores                                | Sesión activa                                                           |
 | GET `/api/proyectos`                          | Comprobar responsable del evento en la interfaz docente             | Sesión activa; permisos definitivos en backend                          |
 | GET `/api/usuarios/me`                        | Identificador y perfil del usuario actual                           | Sesión activa                                                           |
 | GET `/api/usuarios/me/qr`                     | Obtener el QR personal del participante                             | PARTICIPANTE                                                            |
@@ -16,6 +27,20 @@ Los contratos se contrastaron con `Backend/src/main/java/com/duoc/cursos/control
 | GET `/api/eventos/{id}/asistencias/me`        | Confirmar presencia y recuperar encuesta personal incluida          | PARTICIPANTE o alias ESTUDIANTE admitido por el contrato                |
 | PUT `/api/eventos/{id}/encuestas/me`          | Crear o actualizar la encuesta de su asistencia                     | PARTICIPANTE/alias admitido y presencia confirmada                      |
 | GET `/api/eventos/{id}/encuestas`             | Consultar respuestas del evento                                     | DOCENTE responsable o ADMIN                                             |
+
+## Operaciones de gestión e inscripción
+
+| Método y ruta                 | Uso                                 | Acceso                    |
+| ----------------------------- | ----------------------------------- | ------------------------- |
+| POST /api/proyectos           | Crear proyecto                      | DOCENTE/ADMIN             |
+| PUT /api/proyectos/{id}       | Editar proyecto                     | Responsable/ADMIN         |
+| DELETE /api/proyectos/{id}    | Eliminar sin eventos asociados      | Responsable/ADMIN         |
+| POST /api/eventos             | Crear evento                        | DOCENTE responsable/ADMIN |
+| PUT /api/eventos/{id}         | Editar o cancelar por estado        | Responsable/ADMIN         |
+| DELETE /api/eventos/{id}      | Eliminar sin historial incompatible | Responsable/ADMIN         |
+| POST /api/eventos/inscribirse | Inscribir al usuario actual         | PARTICIPANTE              |
+
+El backend también ofrece GET de detalle de evento; las pantallas actuales obtienen el catálogo mediante GET /api/eventos. La web no consume los endpoints de cola de sincronización móvil ni CRUD local de recintos.
 
 En la identidad funcional web ESTUDIANTE se normaliza como VOLUNTARIO/recepción. Esa capacidad por sí sola no habilita respuesta personal ni consulta de encuestas; se requiere el rol adicional correspondiente. No se eleva al usuario por seleccionar una vista.
 
@@ -120,3 +145,55 @@ Las claves de consultas son `attendance/eventId`, `personal-qr`, `survey-persona
 ## Pendiente de otras etapas
 
 `ATTENDANCE_WEB_CLIENT_IDS` se configura en el backend de EC2 usando los identificadores de App Clients definidos en Cognito; no es una variable que se configure dentro de Cognito. La activación y la comprobación con tokens reales siguen pendientes operativamente. Browser Mode y los modelos C4 ya se incorporan en la etapa 4, con los límites descritos en TESTING_AND_LIMITATIONS.md.
+
+## Ejemplos de gestión e inscripción
+
+En Postman definir baseUrl, proyectoId, eventoId y accessToken. Seleccionar el método en el control de método, sin escribir POST dentro de la URL. Usar Bearer Token y Content-Type application/json para cuerpos.
+
+POST `{{baseUrl}}/api/proyectos`; el mismo cuerpo completo se utiliza para PUT de detalle:
+
+```json
+{
+  "nombre": "Proyecto académico",
+  "descripcion": "Datos ficticios para demostración",
+  "areaTematica": "Tecnología",
+  "unidadVecinal": "Unidad de prueba",
+  "fechaInicio": "2026-12-01",
+  "fechaFin": "2026-12-31",
+  "estado": "PLANIFICADO"
+}
+```
+
+POST `{{baseUrl}}/api/eventos`, reemplazando proyectoId por el identificador real del proyecto de prueba:
+
+```json
+{
+  "proyectoId": 1,
+  "nombre": "Taller académico",
+  "descripcion": "Ejemplo",
+  "fechaHora": "2026-12-04T14:00:00",
+  "cupos": 30,
+  "recinto": "Recinto ficticio",
+  "direccion": null,
+  "latitud": null,
+  "longitud": null,
+  "radioMetros": 200,
+  "estado": "PROGRAMADO"
+}
+```
+
+Para editar utilizar PUT `/api/eventos/{id}` con los datos completos. Cancelar cambia estado a CANCELADO; no existe un endpoint separado `/cancelar`. Estados: PROGRAMADO, EN_CURSO, FINALIZADO y CANCELADO. El payload fechaHora es LocalDateTime sin zona, no convertir a UTC.
+
+Inscripción del participante:
+
+```json
+{ "codigoQr": "EVENTO_1" }
+```
+
+El ejemplo de escaneo y el contrato de encuesta están en sus secciones anteriores. Los identificadores y valores son ficticios; las fechas del evento no se convierten a UTC.
+
+## Seguridad de la publicación y credenciales QR
+
+CORS autoriza orígenes de navegador; no reemplaza JWT ni bloquea por sí solo Postman. Producción usa HTTPS y cabeceras nosniff, no-referrer y X-Frame-Options DENY definidas en vercel.json. Estas cabeceras no equivalen a una auditoría completa ni a una CSP.
+
+Los QR son identificadores de participante, sin firma o caducidad criptográfica. La operación exige un receptor autorizado, pero el código puede copiarse. No incluir secretos en variables VITE_, logs, capturas ni ejemplos. Las credenciales de PostgreSQL y claves PEM permanecen en la infraestructura privada.
