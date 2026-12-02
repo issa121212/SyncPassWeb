@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { ApiError } from './http'
-import type { HttpClient } from './http'
+import { ApiError } from '../clients/http'
+import type { HttpClient } from '../clients/http'
 import { projectPayload, projectSchema } from '../types/proyecto'
 import type { ProyectoForm } from '../types/proyecto'
 

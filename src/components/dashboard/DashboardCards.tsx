@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'wouter'
 import { modules, canAccess } from '../../config/navigation'
 import type { ModuleSlug } from '../../config/navigation'
 import { useIdentity } from '../../auth/useIdentity'
@@ -26,7 +26,7 @@ export default function DashboardCards({
           <li className="min-w-0" key={module.slug}>
             <Link
               className="flex h-full min-w-0 flex-col rounded-2xl border border-transparent bg-card p-6 no-underline transition-[border-color,box-shadow] hover:border-primary/50 hover:shadow-sm motion-reduce:transition-none"
-              to={`/app/${module.slug}`}
+              href={`/app/${module.slug}`}
             >
               <span
                 className="mb-5 grid size-11 place-items-center rounded-xl bg-primary/8 text-2xl text-primary"

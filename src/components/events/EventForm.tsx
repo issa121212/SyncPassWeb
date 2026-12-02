@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { eventDefaults, eventFormSchema, eventStates, eventStateLabels } from '../../types/evento'
 import type { Evento, EventoForm } from '../../types/evento'
 import type { Proyecto } from '../../types/proyecto'
-import { ApiError, errorMessage } from '../../services/http'
+import { ApiError, errorMessage } from '../../clients/http'
 const inputClass =
   'min-h-11 w-full min-w-0 rounded-xl border border-outline bg-white px-3 py-2 text-base text-ink disabled:opacity-60'
 export default function EventForm({

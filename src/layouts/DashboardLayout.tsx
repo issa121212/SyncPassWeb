@@ -1,17 +1,18 @@
 import { Suspense, useRef } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import type { ReactNode } from 'react'
+import { Link, useLocation } from 'wouter'
 import { useIdentity } from '../auth/useIdentity'
 import SignOutButton from '../components/SignOutButton'
 import { availableModules } from '../config/navigation'
 import PageLoading from '../components/PageLoading'
 import { usePageNavigation } from '../hooks/usePageNavigation'
 
-const navStyle = ({ isActive }: { isActive: boolean }) =>
+const navStyle = (isActive: boolean) =>
   `flex shrink-0 items-center gap-2 rounded-xl px-3 py-3 min-h-11 text-sm no-underline transition-colors motion-reduce:transition-none md:gap-3 md:px-4 ${isActive ? 'bg-primary/10 font-semibold text-primary' : 'text-muted hover:bg-primary/5'}`
 
-export default function DashboardLayout() {
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   const identity = useIdentity()
-  const { pathname } = useLocation()
+  const [pathname] = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   const navigation = availableModules(identity.roles)
   const currentModule = navigation.find((module) => pathname === `/app/${module.slug}`)
@@ -27,9 +28,9 @@ export default function DashboardLayout() {
         Ir al contenido
       </a>
       <aside className="border-b border-outline bg-white px-5 pt-5 pb-3 md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:overflow-y-auto md:border-r md:border-b-0 md:px-6 md:pt-8 md:pb-6">
-        <NavLink
+        <Link
           className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight no-underline"
-          to="/app"
+          href="/app"
         >
           <span
             className="mr-1 grid h-9 w-8 place-items-center rounded-xl bg-primary text-2xl text-white"
@@ -38,28 +39,31 @@ export default function DashboardLayout() {
             S
           </span>
           SyncPass<span className="-ml-2 font-normal text-muted">Web</span>
-        </NavLink>
+        </Link>
         <p className="mt-12 mb-4 hidden shrink-0 px-3 text-xs tracking-[.18em] text-muted md:block">
           MI COMUNIDAD
         </p>
         <nav aria-label="Navegación principal" className="mt-5 md:mt-0">
           <ul className="flex list-none gap-1 overflow-x-auto p-0 pb-1 md:flex-col md:gap-2 md:overflow-visible">
             <li className="shrink-0">
-              <NavLink className={navStyle} to="/app" end>
+              <Link className={(isActive) => navStyle(Boolean(isActive))} href="/app">
                 <span className="w-5 text-center text-lg" aria-hidden="true">
                   ⌂
                 </span>
                 Inicio
-              </NavLink>
+              </Link>
             </li>
             {navigation.map((module) => (
               <li className="shrink-0" key={module.slug}>
-                <NavLink className={navStyle} to={`/app/${module.slug}`}>
+                <Link
+                  className={(isActive) => navStyle(Boolean(isActive))}
+                  href={`/app/${module.slug}`}
+                >
                   <span className="w-5 text-center text-lg" aria-hidden="true">
                     {module.icon}
                   </span>
                   {module.shortTitle}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>
@@ -89,9 +93,7 @@ export default function DashboardLayout() {
           className="mx-auto w-full max-w-7xl flex-1 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 lg:px-12"
           tabIndex={-1}
         >
-          <Suspense fallback={<PageLoading />}>
-            <Outlet />
-          </Suspense>
+          <Suspense fallback={<PageLoading />}>{children}</Suspense>
         </main>
         <footer className="border-t border-outline px-5 py-5 text-[10px] text-muted sm:px-8 lg:px-12">
           SyncPass · Comunidad y participación

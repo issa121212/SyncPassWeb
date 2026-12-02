@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { MemoryRouter } from 'react-router-dom'
+import { Router } from 'wouter'
 import { describe, expect, it, vi } from 'vitest'
 import DashboardEntry from '../auth/DashboardEntry'
 import { useIdentity } from '../auth/useIdentity'
@@ -11,9 +11,9 @@ vi.mock('../auth/useIdentity', () => ({ useIdentity: vi.fn() }))
 function renderDashboard(role: Role, roles: Role[] = [role]) {
   vi.mocked(useIdentity).mockReturnValue({ name: 'Ana', roles, role, roleLabel: roleLabels[role] })
   return renderToStaticMarkup(
-    <MemoryRouter>
+    <Router ssrPath="/app">
       <DashboardEntry />
-    </MemoryRouter>,
+    </Router>,
   )
 }
 

@@ -2,12 +2,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
 import AttendancePage from './AttendancePage'
 import RegistrationsPage from './RegistrationsPage'
 import QueryProvider from '../providers/QueryProvider'
 import { useIdentity } from '../auth/useIdentity'
-import { createHttpClient } from '../services/http'
+import { createHttpClient } from '../clients/http'
 import { eventDefaults, eventPayload } from '../types/evento'
 import type { Evento } from '../types/evento'
 import type { Asistente } from '../types/asistencia'
@@ -156,12 +155,7 @@ afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
 })
-const mount = (page = <AttendancePage />) =>
-  render(
-    <MemoryRouter>
-      <QueryProvider>{page}</QueryProvider>
-    </MemoryRouter>,
-  )
+const mount = (page = <AttendancePage />) => render(<QueryProvider>{page}</QueryProvider>)
 const posts = () => vi.mocked(fetch).mock.calls.filter(([, options]) => options?.method === 'POST')
 async function selectEvent(user: ReturnType<typeof userEvent.setup>) {
   await user.selectOptions(await screen.findByLabelText('Evento'), '7')

@@ -1,6 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react'
 import { usePersonalQr } from '../../hooks/useAttendance'
-import { errorMessage } from '../../services/http'
+import { errorMessage } from '../../clients/http'
 export default function PersonalQr() {
   const qr = usePersonalQr()
   return (

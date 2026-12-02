@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { ApiError } from './http'
-import type { HttpClient } from './http'
+import { ApiError } from '../clients/http'
+import type { HttpClient } from '../clients/http'
 import { eventSchema, eventPayload } from '../types/evento'
 import type { EventoForm } from '../types/evento'
 function decode<T>(schema: z.ZodType<T>, payload: unknown): T {

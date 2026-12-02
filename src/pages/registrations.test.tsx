@@ -2,12 +2,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
 import EventsPage from './EventsPage'
 import RegistrationsPage from './RegistrationsPage'
 import QueryProvider from '../providers/QueryProvider'
 import { useIdentity } from '../auth/useIdentity'
-import { createHttpClient } from '../services/http'
+import { createHttpClient } from '../clients/http'
 import { eventDefaults, eventPayload } from '../types/evento'
 import type { Evento } from '../types/evento'
 
@@ -77,12 +76,7 @@ afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
 })
-const mount = (page = <EventsPage />) =>
-  render(
-    <MemoryRouter>
-      <QueryProvider>{page}</QueryProvider>
-    </MemoryRouter>,
-  )
+const mount = (page = <EventsPage />) => render(<QueryProvider>{page}</QueryProvider>)
 
 describe('inscripciones de participantes', () => {
   it('no anuncia éxito si la respuesta no confirma la inscripción', async () => {
