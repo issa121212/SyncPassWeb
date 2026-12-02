@@ -31,13 +31,15 @@ Para ver y volver a ejecutar las pruebas en el navegador:
 npm run test:browser:ui
 ```
 
-Ese comando mantiene la sesión de pruebas abierta. No es el sitio desplegado y no necesita iniciar sesión en Cognito. El proveedor abre Chromium con datos de prueba. Detenerlo con Ctrl+C al finalizar.
+Ese comando mantiene la sesión interactiva de pruebas abierta en una terminal. No es el sitio desplegado y no necesita iniciar sesión en Cognito. Chromium ejecuta las pruebas en segundo plano y el usuario consulta el visor desde su navegador habitual. Detenerlo con Ctrl+C al finalizar.
+
+Se conserva `npm run test:browser:headed` como modo opcional para ver la ventana automatizada, pero no es necesario para consultar los resultados. Se separó del visor porque en este equipo la conexión del modo con ventana se cerró antes de recoger los tests; no se oculta ese error ni se presenta como una ejecución aprobada.
 
 Abrir la URL completa que imprime la terminal, incluido `?token=...`: el visor de Vitest requiere su token local, distinto del de Cognito. No cerrar ni navegar manualmente la ventana de Chromium que ejecuta las pruebas mientras están en curso.
 
 Si aparece `VITEST_BROWSER_CONNECTION_CLOSED`, revisar el mensaje anterior: puede haber una ventana cerrada o una recarga de Vite durante la optimización. La configuración precarga explícitamente React DOM, las dependencias de las páginas y el lector QR para evitar descubrimientos tardíos. Tras actualizar la configuración, detener la ejecución anterior con Ctrl+C y volver a iniciar el comando; utilizar la nueva URL completa de la terminal.
 
-La corrección se verificó con una caché de optimización nueva y un puerto de validación separado: 7 pruebas Chromium aprobadas, sin recarga inesperada. Esa comprobación fue headless; no se presenta como un ensayo manual del visor interactivo del usuario.
+La precarga se verificó con una caché de optimización nueva y un puerto de validación separado: 7 pruebas Chromium aprobadas, sin recarga inesperada. También se comprobó la ejecución con UI y Chromium headless en modo watch: el visor mostró 7 Pass, 0 Fail y 7 Total. Hay una [captura del visor verificado](evidence/verified-browser-ui.png). El modo de ventana opcional no se declara corregido por esa comprobación.
 
 ## Reportes
 

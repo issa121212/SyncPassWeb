@@ -16,9 +16,10 @@
     "preview": "vite preview",
     "test:unit": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.ts",
-    "test:browser:ui": "vitest --config vitest.browser.config.ts --browser.headless=false --ui",
+    "test:browser:ui": "vitest --config vitest.browser.config.ts --ui",
     "test:coverage": "vitest run --coverage",
-    "test:all": "npm run test:unit && npm run test:browser"
+    "test:all": "npm run test:unit && npm run test:browser",
+    "test:browser:headed": "vitest --config vitest.browser.config.ts --browser.headless=false"
   },
   "dependencies": {
     "@hookform/resolvers": "^6.0.2",
