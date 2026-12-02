@@ -1,25 +1,25 @@
 import { useState } from 'react'
 import { useAuth } from 'react-oidc-context'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Redirect } from 'wouter'
 import { returnPath } from '../auth/session'
 
 export default function LoginPage() {
   const auth = useAuth()
-  const location = useLocation()
+  const state = window.history.state
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState(false)
   async function signIn() {
     setStarting(true)
     setError(false)
     try {
-      await auth.signinRedirect({ state: { returnTo: returnPath(location.state) } })
+      await auth.signinRedirect({ state: { returnTo: returnPath(state) } })
     } catch {
       setError(true)
       setStarting(false)
     }
   }
   if (auth.isAuthenticated && !auth.user?.expired)
-    return <Navigate to={returnPath(location.state)} replace />
+    return <Redirect to={returnPath(state)} replace />
   return (
     <main className="grid min-h-dvh place-items-center bg-surface p-6">
       <section className="w-full max-w-80 text-center" aria-labelledby="login-title">

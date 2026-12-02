@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { ApiError } from './http'
-import type { HttpClient } from './http'
+import { ApiError } from '../clients/http'
+import type { HttpClient } from '../clients/http'
 import { attendeeSchema, attendanceSchema, personalQrSchema, scanSchema } from '../types/asistencia'
 import type { Escaneo } from '../types/asistencia'
 function decode<T>(schema: z.ZodType<T>, payload: unknown): T {

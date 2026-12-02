@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useEventRegistration } from '../../hooks/useEventRegistration'
 import { registrationBlockedReason } from '../../types/inscripcion'
 import type { Evento } from '../../types/evento'
-import { errorMessage } from '../../services/http'
+import { errorMessage } from '../../clients/http'
 
 export default function EventRegistration({ event }: { event: Evento }) {
   const registration = useEventRegistration()

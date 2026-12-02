@@ -8,7 +8,7 @@ import {
   stateLabels,
 } from '../../types/proyecto'
 import type { Proyecto, ProyectoForm } from '../../types/proyecto'
-import { ApiError, errorMessage } from '../../services/http'
+import { ApiError, errorMessage } from '../../clients/http'
 
 type Props = {
   project?: Proyecto

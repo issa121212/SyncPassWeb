@@ -3,7 +3,7 @@ import { useAttendance } from '../../hooks/useAttendance'
 import { qrError } from '../../types/asistencia'
 import type { Escaneo } from '../../types/asistencia'
 import type { Evento } from '../../types/evento'
-import { errorMessage } from '../../services/http'
+import { errorMessage } from '../../clients/http'
 import PageLoading from '../PageLoading'
 import QrInput from './QrInput'
 export default function AttendanceConsole({

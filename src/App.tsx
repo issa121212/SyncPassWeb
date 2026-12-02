@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Redirect, Route, Switch } from 'wouter'
 import AuthBoundary from './auth/AuthBoundary'
 import RequireAuth from './auth/RequireAuth'
 import LoginPage from './pages/LoginPage'
@@ -14,26 +14,40 @@ const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const AttendancePage = lazy(() => import('./pages/AttendancePage'))
 const RegistrationsPage = lazy(() => import('./pages/RegistrationsPage'))
 
+function AuthCallbackPage() {
+  return <PageLoading fullScreen />
+}
+
+function PrivateRoutes() {
+  return (
+    <RequireAuth>
+      <DashboardLayout>
+        <Switch>
+          <Route path="/app" component={DashboardEntry} />
+          <Route path="/app/proyectos" component={ProjectsPage} />
+          <Route path="/app/eventos" component={EventsPage} />
+          <Route path="/app/inscripciones" component={RegistrationsPage} />
+          <Route path="/app/asistencias" component={AttendancePage} />
+          <Route path="/app/:module" component={ModulePage} />
+          <Redirect to="/app" replace />
+        </Switch>
+      </DashboardLayout>
+    </RequireAuth>
+  )
+}
+
 export default function App() {
   return (
     <Suspense fallback={<PageLoading fullScreen />}>
-      <Routes>
-        <Route element={<AuthBoundary />}>
-          <Route path="/" element={<LoginPage />} />
-          <Route path="/auth/callback" element={<Navigate to="/" replace />} />
-          <Route element={<RequireAuth />}>
-            <Route path="/app" element={<DashboardLayout />}>
-              <Route index element={<DashboardEntry />} />
-              <Route path="proyectos" element={<ProjectsPage />} />
-              <Route path="eventos" element={<EventsPage />} />
-              <Route path="inscripciones" element={<RegistrationsPage />} />
-              <Route path="asistencias" element={<AttendancePage />} />
-              <Route path=":module" element={<ModulePage />} />
-            </Route>
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
+      <AuthBoundary>
+        <Switch>
+          <Route path="/" component={LoginPage} />
+          <Route path="/auth/callback" component={AuthCallbackPage} />
+          <Route path="/app" component={PrivateRoutes} />
+          <Route path="/app/:rest*" component={PrivateRoutes} />
+          <Redirect to="/" replace />
+        </Switch>
+      </AuthBoundary>
     </Suspense>
   )
 }

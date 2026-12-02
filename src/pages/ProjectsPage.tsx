@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useIdentity } from '../auth/useIdentity'
 import { useProjects } from '../hooks/useProjects'
-import { errorMessage } from '../services/http'
+import { errorMessage } from '../clients/http'
 import type { Proyecto } from '../types/proyecto'
 import Modal from '../components/Modal'
 import ProjectForm from '../components/projects/ProjectForm'
