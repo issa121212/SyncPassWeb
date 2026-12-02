@@ -33,6 +33,12 @@ npm run test:browser:ui
 
 Ese comando mantiene la sesión de pruebas abierta. No es el sitio desplegado y no necesita iniciar sesión en Cognito. El proveedor abre Chromium con datos de prueba. Detenerlo con Ctrl+C al finalizar.
 
+Abrir la URL completa que imprime la terminal, incluido `?token=...`: el visor de Vitest requiere su token local, distinto del de Cognito. No cerrar ni navegar manualmente la ventana de Chromium que ejecuta las pruebas mientras están en curso.
+
+Si aparece `VITEST_BROWSER_CONNECTION_CLOSED`, revisar el mensaje anterior: puede haber una ventana cerrada o una recarga de Vite durante la optimización. La configuración precarga explícitamente React DOM, las dependencias de las páginas y el lector QR para evitar descubrimientos tardíos. Tras actualizar la configuración, detener la ejecución anterior con Ctrl+C y volver a iniciar el comando; utilizar la nueva URL completa de la terminal.
+
+La corrección se verificó con una caché de optimización nueva y un puerto de validación separado: 7 pruebas Chromium aprobadas, sin recarga inesperada. Esa comprobación fue headless; no se presenta como un ensayo manual del visor interactivo del usuario.
+
 ## Reportes
 
 - `reports/unit/results.json`: resultados de Node/jsdom.
