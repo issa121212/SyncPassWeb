@@ -1,4 +1,4 @@
-# Reglas de negocio — etapa 2
+# Reglas de negocio — etapas 2 y 3
 
 ## Identidad y capacidades
 
@@ -30,8 +30,15 @@ Los campos no se limpian ante un rechazo. Los borradores se conservan por activi
 
 Después de guardar se actualiza la respuesta personal y se invalidan asistencia personal, respuestas del evento, eventos y asistentes. La caché sigue dentro de `QueryProvider`, recreado por sujeto autenticado.
 
-## Recepción y límites
+## Recepción web
 
-La compatibilidad de recepción web sin GPS se resolverá en la etapa 3 de esta secuencia. Esta etapa no activa excepciones geográficas ni modifica el backend. Android conserva su política geográfica. Para probar aquí el formulario se requiere una asistencia ya confirmada por una vía autorizada.
+- Solo DOCENTE, ADMIN y VOLUNTARIO pueden escanear; el endpoint exige esos roles y el servicio vuelve a validar responsable y titular. El receptor no puede registrar su propia asistencia.
+- El QR debe pertenecer a un participante y, en el formato legado, al evento seleccionado. Un evento cancelado o finalizado no admite nuevas asistencias.
+- Si la persona no estaba inscrita, se inscribe al confirmar presencia y se respetan los cupos.
+- La web no envía coordenadas. El backend registra `WEB_NO_VERIFICADA` y `PRESENCIA_ASUMIDA_POR_RECEPCION` solo si el access token pertenece a un cliente web autorizado.
+- La excepción identifica un cliente OAuth; no demuestra ubicación ni dispositivo físico. No se presenta la recepción web como geolocalización comprobada.
+- Android conserva la geocerca `ENFORCE`: fuera de radio, sin datos, impreciso o antiguo se rechaza sin escribir presencia.
+- La idempotencia usa `clientUuid` único. Un reintento con el mismo UUID devuelve la asistencia previa; uno asociado a otro registro responde 409.
+- Solo se anuncia éxito cuando el servidor devuelve `esPresente=true` para el evento solicitado.
 
 Los diálogos de confirmación de eliminación y cancelación existentes se conservan con sus formularios y foco. Guardar una encuesta es una operación actualizable: se confirma mediante el resultado del servidor, sin agregar un diálogo de confirmación innecesario.
