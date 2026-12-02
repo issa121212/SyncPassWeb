@@ -2,10 +2,10 @@ import { Link } from 'wouter'
 import { useIdentity } from '../auth/useIdentity'
 import { useEvents } from '../hooks/useEvents'
 import { errorMessage } from '../clients/http'
-import EventCard from '../components/events/EventCard'
-import EventRegistration from '../components/events/EventRegistration'
-import PersonalQr from '../components/attendance/PersonalQr'
-import PageLoading from '../components/PageLoading'
+import EventCard from '../components/organisms/events/EventCard'
+import EventRegistration from '../components/organisms/events/EventRegistration'
+import PersonalQr from '../components/organisms/attendance/PersonalQr'
+import PageLoading from '../components/atoms/PageLoading'
 
 const noAction = () => {}
 

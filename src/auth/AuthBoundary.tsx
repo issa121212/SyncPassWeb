@@ -1,6 +1,6 @@
 import { useAuth } from 'react-oidc-context'
 import type { ReactNode } from 'react'
-import PageLoading from '../components/PageLoading'
+import PageLoading from '../components/atoms/PageLoading'
 
 export default function AuthBoundary({ children }: { children: ReactNode }) {
   const auth = useAuth()

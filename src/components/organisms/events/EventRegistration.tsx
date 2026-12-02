@@ -1,8 +1,9 @@
 import { useRef } from 'react'
-import { useEventRegistration } from '../../hooks/useEventRegistration'
-import { registrationBlockedReason } from '../../types/inscripcion'
-import type { Evento } from '../../types/evento'
-import { errorMessage } from '../../clients/http'
+import { Link } from 'wouter'
+import { useEventRegistration } from '../../../hooks/useEventRegistration'
+import { registrationBlockedReason } from '../../../types/inscripcion'
+import type { Evento } from '../../../types/evento'
+import { errorMessage } from '../../../clients/http'
 
 export default function EventRegistration({ event }: { event: Evento }) {
   const registration = useEventRegistration()
@@ -29,6 +30,11 @@ export default function EventRegistration({ event }: { event: Evento }) {
             {event.esPresente ? 'Asistencia registrada.' : 'Asistencia pendiente de registrar.'}
           </p>
           {registration.isSuccess && <output className="block">Inscripción confirmada.</output>}
+          {event.esPresente && (
+            <Link href="/app/encuestas" className="inline-block text-primary underline">
+              {event.encuestaRespondida ? 'Ver o actualizar mi encuesta' : 'Responder encuesta'}
+            </Link>
+          )}
         </div>
       ) : (
         <>

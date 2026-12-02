@@ -1,11 +1,11 @@
 import { Suspense, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'wouter'
-import { useIdentity } from '../auth/useIdentity'
-import SignOutButton from '../components/SignOutButton'
-import { availableModules } from '../config/navigation'
-import PageLoading from '../components/PageLoading'
-import { usePageNavigation } from '../hooks/usePageNavigation'
+import { useIdentity } from '../../auth/useIdentity'
+import SignOutButton from '../molecules/SignOutButton'
+import { availableModules } from '../../config/navigation'
+import PageLoading from '../atoms/PageLoading'
+import { usePageNavigation } from '../../hooks/usePageNavigation'
 
 const navStyle = (isActive: boolean) =>
   `flex shrink-0 items-center gap-2 rounded-xl px-3 py-3 min-h-11 text-sm no-underline transition-colors motion-reduce:transition-none md:gap-3 md:px-4 ${isActive ? 'bg-primary/10 font-semibold text-primary' : 'text-muted hover:bg-primary/5'}`

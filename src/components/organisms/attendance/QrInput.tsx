@@ -14,7 +14,7 @@ function Camera({ onRead }: { onRead: (content: string) => void }) {
   useEffect(() => {
     const controller = new AbortController()
     if (!supported) return () => controller.abort()
-    void import('../../services/qrReader')
+    void import('../../../services/qrReader')
       .then(async (reader) => {
         if (controller.signal.aborted || !video.current) return
         try {
@@ -80,7 +80,7 @@ export default function QrInput({
     setCamera(false)
     setError('')
     try {
-      const { readQrImage } = await import('../../services/qrReader')
+      const { readQrImage } = await import('../../../services/qrReader')
       const content = await readQrImage(file)
       if (mounted.current) onRead(content)
     } catch (cause) {

@@ -12,3 +12,9 @@
 - Cada respuesta nueva debe validarse antes de entrar en la caché o en la interfaz.
 - Las query keys no deben mezclar sujetos autenticados; conservar el límite de `QueryProvider` por `sub`.
 - No colocar secretos en `VITE_`; solo valores que puedan ser públicos en el navegador.
+
+## Encuestas — etapa 2
+
+La página filtra eventos por capacidades y responsable. Al seleccionar una actividad personal se consulta su asistencia, incluida la encuesta anterior. Con presencia confirmada se habilita el formulario. Al guardar, el cliente valida Request/Response y el hook actualiza la encuesta personal e invalida consultas personales, respuestas, eventos y asistentes. El docente o ADMIN consulta el listado del evento mediante otro hook. Una cuenta multirrol puede ejecutar ambos flujos en la misma vista.
+
+Los borradores por actividad son estado local de la página; no se guardan tokens ni se implementa una cola offline web. La integración de recepción sin GPS queda en la etapa 3.

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { surveyResponseSchema } from './encuesta'
 const personSchema = z.object({
   id: z.number().int().positive(),
   nombre: z.string(),
@@ -20,6 +21,12 @@ export const attendanceSchema = z.object({
   esPresente: z.boolean(),
   marcadoEn: z.iso.datetime({ offset: true }),
 })
+// The personal endpoint supplies the existing survey. Require the field so an
+// incompatible response cannot silently erase an answer while editing it.
+export const personalAttendanceSchema = attendanceSchema.extend({
+  encuesta: surveyResponseSchema.nullable(),
+})
+export type AsistenciaPersonalResponse = z.infer<typeof personalAttendanceSchema>
 export const personalQrSchema = z.object({
   contenido: z
     .string()

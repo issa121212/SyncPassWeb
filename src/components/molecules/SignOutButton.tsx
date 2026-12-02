@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from 'react-oidc-context'
-import { cognito } from '../auth/config'
-import { logoutUrl } from '../auth/logout'
+import { cognito } from '../../auth/config'
+import { logoutUrl } from '../../auth/logout'
 
 export default function SignOutButton() {
   const auth = useAuth()
