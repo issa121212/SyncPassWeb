@@ -4,7 +4,7 @@
 
 SyncPassWeb no ejecuta una base de datos propia. La aplicación web y SyncPass Android consumen la misma API (`fs2-api`), desplegada en EC2 detrás de Nginx y API Gateway, que persiste en un PostgreSQL compartido. Room y la cola offline pertenecen únicamente a Android; el navegador no replica esa base local.
 
-El esquema se versiona con Flyway en el repositorio SyncPass (`Backend/src/main/resources/db/migration`). Las migraciones aplicadas son `V1` a `V6`. La aplicación web no crea, migra ni modifica el esquema: solo usa los endpoints HTTP existentes.
+El esquema se versiona con Flyway en el repositorio SyncPass (`Backend/src/main/resources/db/migration`), que incluye las migraciones `V1` a `V6`. La etapa 4 no consulta el historial de migraciones de la instancia viva. La aplicación web no crea, migra ni modifica el esquema: solo usa los endpoints HTTP existentes.
 
 ## Tablas relevantes
 
@@ -44,3 +44,9 @@ Android conserva su comportamiento: con `ENFORCE`, una captura fuera de radio, s
 ## Límites y activación pendiente
 
 La configuración de producción no se modifica desde este repositorio. La excepción web se habilita en el backend con `ATTENDANCE_WEB_CLIENT_IDS` (vacía por defecto) y requiere que el cliente web esté incluido en `AWS_COGNITO_ALLOWED_CLIENT_IDS` y sea distinto de `AWS_COGNITO_CLIENT_ID` (Android). La base de datos no requiere migración adicional para esta etapa.
+
+## Identidad de registros y formatos
+
+Los identificadores de proyectos/eventos son únicos en el servidor, aunque sus nombres coincidan. Los códigos públicos y sus reservas pertenecen al backend; la web no inventa una clave por nombre ni mantiene una copia de esa tabla. Los DTO validan los campos que consume cada pantalla.
+
+La fechaHora del evento es una fecha/hora local sin offset. Las marcas de asistencia y encuestas son instantes con zona. No convertir una en otra por mostrar ambas como fechas al usuario.

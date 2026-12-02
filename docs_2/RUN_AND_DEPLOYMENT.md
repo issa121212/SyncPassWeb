@@ -1,4 +1,6 @@
-# Ejecución y despliegue
+# Ejecución local y despliegue
+
+Guía operativa de SyncPassWeb. La consolidación documental no ejecuta despliegues ni modifica Vercel, Cognito o EC2. Para los tests con datos controlados no se necesita el backend: ver [pruebas](TESTING_AND_LIMITATIONS.md).
 
 ## Desarrollo local
 
@@ -97,3 +99,13 @@ Preview suele utilizar otro puerto: autorizar ese origen en Cognito/CORS antes d
 - Puerto ocupado: identificar la instancia de desarrollo existente.
 
 En AWS Academy se debe controlar el presupuesto. EC2, almacenamiento e IPv4 pueden generar cargos; mantener una IP elástica no garantiza costo cero cuando la instancia se apaga. No se necesita infraestructura adicional para servir este frontend desde Vercel.
+
+## Recepción web sin GPS
+
+La API debe tener configurado el App Client web como cliente permitido y en ATTENDANCE_WEB_CLIENT_IDS, excluyendo el cliente Android. Mantener ATTENDANCE_GEO_MODE=ENFORCE para Android. La variable de excepción se define en el entorno del backend, no dentro de Cognito.
+
+La implementación de esa excepción en GitHub no demuestra que esté activa en EC2. Su activación y el ensayo con tokens reales siguen pendientes operativamente. No habilitar AUDIT para solucionar un rechazo web. Ver [contratos y reglas de canal](../docs/API_ENDPOINTS.md).
+
+## Herramientas de pruebas
+
+La ejecución de Browser Mode, su URL completa con token local, el visor interactivo, el reporte HTML y cobertura están centralizados en [TESTING_AND_LIMITATIONS.md](TESTING_AND_LIMITATIONS.md). Estos tokens locales del visor no son access tokens de Cognito.

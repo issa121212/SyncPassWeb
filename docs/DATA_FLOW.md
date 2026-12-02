@@ -6,20 +6,20 @@
 4. Los hooks crean servicios con `useHttpClient`. El cliente agrega `Authorization: Bearer`, omite cookies, combina cancelación del consumidor con timeout y normaliza errores de red y HTTP.
 5. Los servicios validan la respuesta desconocida con Zod antes de entregarla a las vistas. El backend sigue siendo la autoridad final para autenticación y permisos.
 
-## Convenciones para las siguientes etapas
+## Convenciones de mantenimiento
 
 - Toda ruta privada debe permanecer debajo de `RequireAuth`.
 - Cada respuesta nueva debe validarse antes de entrar en la caché o en la interfaz.
 - Las query keys no deben mezclar sujetos autenticados; conservar el límite de `QueryProvider` por `sub`.
 - No colocar secretos en `VITE_`; solo valores que puedan ser públicos en el navegador.
 
-## Encuestas — etapa 2
+## Encuestas
 
 La página filtra eventos por capacidades y responsable. Al seleccionar una actividad personal se consulta su asistencia, incluida la encuesta anterior. Con presencia confirmada se habilita el formulario. Al guardar, el cliente valida Request/Response y el hook actualiza la encuesta personal e invalida consultas personales, respuestas, eventos y asistentes. El docente o ADMIN consulta el listado del evento mediante otro hook. Una cuenta multirrol puede ejecutar ambos flujos en la misma vista.
 
 Los borradores por actividad son estado local de la página; no se guardan tokens ni se implementa una cola offline web.
 
-## Recepción web — etapa 3
+## Recepción web
 
 1. `AttendancePage` consulta eventos y, cuando corresponde, proyectos y el usuario actual para filtrar por responsable. El evento se elige explícitamente.
 2. `AttendanceConsole` pide la lista de asistentes y habilita cámara o imagen solo para eventos `PROGRAMADO` o `EN_CURSO`.
@@ -30,3 +30,15 @@ Los borradores por actividad son estado local de la página; no se guardan token
 7. La cámara se libera al leer un QR, al cambiar de evento o al desmontar el componente mediante `AbortController` y `MediaStreamTrack.stop()`.
 
 El navegador no inventa coordenadas, no presenta la recepción web como ubicación comprobada y no persiste una cola offline. La sesión OIDC vive en `sessionStorage`; la caché de consultas, en memoria y por sujeto autenticado.
+
+## Guardar un evento y actualizar la vista
+
+EventForm valida el estado de formulario. eventPayload forma el cuerpo tipado, concatena fecha/hora y transforma números/vacíos. EventsPage coordina la acción, useEvents ejecuta la mutación y eventService usa clients/http. El servicio valida la respuesta con Zod antes de que React Query actualice la caché y la vista.
+
+Si el servidor rechaza la operación, la interfaz conserva el formulario y muestra el error, incluidos errores por campo cuando el contrato los provee. No se crea un éxito local que sustituya a la API.
+
+## Estado de UI y estado remoto
+
+useState conserva campos y selección; useRef protege acciones frente a pulsaciones inmediatas repetidas. React Query guarda los resultados remotos. El staleTime general es de 30 segundos y las escrituras no tienen reintento automático; la consulta de asistencia de encuesta usa staleTime=0 para comprobar presencia de nuevo.
+
+La caché vive en memoria y se recrea por sujeto autenticado. Las claves contienen la entidad/evento; no es obligatorio repetir el sub en todas las claves porque el proveedor ya aísla las cuentas. No copiar indiscriminadamente resultados a estados locales ni presentar una lista cacheada como disponibilidad actual del servidor.

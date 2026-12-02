@@ -50,3 +50,17 @@ Resultado agregado de los reportes JUnit: 62 casos, 0 fallos, 0 errores y 5 omit
 ## Regla para futuras etapas
 
 Ante una instrucción amplia, primero se contrasta con el código y el historial reales. Si una parte ya está implementada y fusionada, se declara y se evita duplicarla; si falta información para implementar, se resuelve o se documenta como dependencia antes de continuar.
+
+## Trabajo de IA en la etapa 4
+
+Se presentó un plan breve y se creó una rama aislada desde origin/develop. Al comprobar que la etapa 3 todavía estaba abierta, se avanzó con la configuración independiente de pruebas; después de que el usuario confirmó su fusión, se actualizó la base por fast-forward. No se mezcló código local de una implementación descartada.
+
+Se consultó la documentación oficial de Vitest y las declaraciones de tipos instaladas para configurar Browser Mode con Playwright, React, informes y cobertura. La IA escribió fixtures de identidad/API ficticias y siete recorridos con interacciones de Chromium. Las comprobaciones se ejecutaron; los fallos iniciales de configuración y de una expectativa de texto se corrigieron antes del resultado final aprobado.
+
+Se inspeccionaron capturas generadas por los tests y se ajustó su captura de página completa para evitar zonas blancas producidas por los límites del iframe del runner. La comprobación móvil conserva un viewport de 390 × 844 antes de ampliar la altura solo para tomar la imagen.
+
+Solo después de aprobar los tests se añadieron los modelos C4 C1–C3, la matriz de vistas/backlog y las instrucciones de reportes. Se corrigió una afirmación documental sobre antigüedad: el canal web autorizado omite la validación geográfica/temporal; no se cambió la regla del backend.
+
+La evidencia se encuentra en `evidence/testing-summary.json` y `evidence/views/`, y se puede regenerar con los scripts documentados. La IA no crea evidencia de Figma, Cognito, cámara física o EC2 que no haya ejecutado. El prompt de Figma es trabajo preparado, no una entrega del prototipo.
+
+Fuentes técnicas consultadas: [Browser Mode](https://vitest.dev/guide/browser/), [pruebas de componentes](https://vitest.dev/guide/browser/component-testing) y [proveedor Playwright](https://vitest.dev/config/browser/playwright). La configuración final se contrastó con las APIs de las versiones instaladas.
