@@ -1,10 +1,10 @@
-# Casos de uso y flujos — etapa 2
+# Casos de uso y flujos — etapas 2 y 3
 
 ## Flujo compartido
 
 Docente crea → participante se inscribe → recepción registra → participante responde → docente consulta.
 
-La inscripción, la recepción y las encuestas son pasos distintos. El estado de presencia proviene del backend. La compatibilidad de recepción web sin GPS se resolverá en la etapa 3; no se afirma que el circuito completo se haya ensayado contra EC2 en esta etapa.
+La inscripción, la recepción y las encuestas son pasos distintos. El estado de presencia proviene del backend. La etapa 3 integra la recepción web sin GPS mediante una excepción de canal en el backend; no se afirma que el circuito completo se haya ensayado contra Cognito o EC2 reales.
 
 ## CU-01: responder una actividad
 
@@ -46,6 +46,21 @@ Actor: cuenta que es participante y docente o ADMIN.
 
 La página ofrece tanto Mi respuesta como Respuestas del evento cuando ambas capacidades correspondan a la actividad seleccionada. El rol principal no oculta la capacidad secundaria. Guardar la respuesta personal actualiza también la lista visible de respuestas de ese evento.
 
+## CU-05: registrar asistencia por web
+
+Actor: docente responsable, ADMIN o recepción autorizada.
+
+1. Abre Control de asistencia y elige un evento habilitado para su rol o proyecto.
+2. El sistema muestra los asistentes y, si el evento está programado o en curso, permite leer el QR por cámara o imagen.
+3. Lee el QR del participante. El cliente valida el formato y el evento antes de continuar.
+4. Confirma la captura. El envío incluye el QR, un `clientUuid`, la marca temporal y `esPresente`, sin coordenadas.
+5. El backend valida permisos, titular, evento, estado, cupos e idempotencia. En canal web autorizado registra la ubicación como no verificada; en Android aplica la geocerca.
+6. Solo con una respuesta válida se anuncia la asistencia y se actualizan asistentes y eventos.
+
+Alternativas: QR inválido o de otro evento: se rechaza sin enviar. Error de red o 5xx: se conserva la captura y se permite reintentar con el mismo UUID. QR correspondiente a un registro distinto: el servidor responde 409 y no se anuncia éxito. Cámara denegada: se ofrece leer una imagen. Evento cerrado: solo se consulta la asistencia existente.
+
+La captura no se presenta como ubicación comprobada. El cierre de cámara ocurre al leer, al cambiar de evento y al desmontar la vista.
+
 ## Estados y casos borde
 
 - Carga: indicador accesible mientras se consultan eventos, permisos, asistencia o respuestas.
@@ -58,6 +73,6 @@ La página ofrece tanto Mi respuesta como Respuestas del evento cuando ambas cap
 
 ## Verificación realizada y pendiente
 
-Las pruebas automatizadas usan Vitest, Testing Library, jsdom y un fetch controlado. Comprueban permisos y estados de la vista sin Cognito ni EC2 reales. Se adaptaron las pruebas existentes por los cambios de rutas de componentes y navegación.
+Las pruebas automatizadas usan Vitest, Testing Library, jsdom y un fetch controlado. Comprueban permisos y estados de la vista sin Cognito ni EC2 reales; la recepción cubre confirmación, reintento, errores, liberación de cámara y ausencia de éxito ficticio. Las pruebas de backend usan JWT sintéticos y no se suman a la cobertura React.
 
 La configuración definitiva de Browser Mode y las comprobaciones de navegador de la entrega se completan en la etapa 4. No se agregan diagramas finales en esta etapa.

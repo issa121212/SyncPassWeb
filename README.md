@@ -14,7 +14,7 @@ Frontend publicado: [syncpassweb.vercel.app](https://syncpassweb.vercel.app/).
 - Encuestas: respuesta con presencia confirmada, actualización y consulta por docente responsable o ADMIN.
 - Diseño responsivo con Tailwind, formularios validados y mensajes de error.
 
-El backend compartido se identifica como fs2-api y está desplegado en EC2 detrás de Nginx y API Gateway. No se ejecuta dentro de Vercel. Room y la cola offline pertenecen a Android; esta aplicación web no los implementa. La compatibilidad de recepción web sin GPS se resolverá en la etapa 3; la etapa 2 no modifica ese backend ni su despliegue.
+El backend compartido se identifica como fs2-api y está desplegado en EC2 detrás de Nginx y API Gateway. No se ejecuta dentro de Vercel. Room y la cola offline pertenecen a Android; esta aplicación web no los implementa. La recepción web funciona sin GPS mediante una excepción de canal autorizada por el backend y registrada como ubicación no verificada; Android conserva su geocerca. La activación de esa excepción requiere configuración operativa en Cognito/EC2 y no se aplica desde este repositorio.
 
 ## Ejecutar localmente
 
@@ -43,6 +43,6 @@ El build comprueba TypeScript y genera `dist/`. Preview sirve esa compilación; 
 
 ## Documentación
 
-Consultar el [índice actual de docs2](docs2/README.md) para las etapas de Wouter, Atomic Design y encuestas. El [índice de docs](docs/README.md) conserva la documentación histórica del proyecto.
+Consultar el [índice actual de docs2](docs2/README.md) para las etapas de Wouter, Atomic Design, encuestas y recepción web. El [índice de docs](docs/README.md) conserva la documentación histórica del proyecto.
 
 La documentación describe la entrega funcional. Utilizar datos ficticios o anonimizados en demostraciones, sin publicar tokens, contraseñas ni claves.

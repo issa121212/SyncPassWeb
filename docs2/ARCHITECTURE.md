@@ -23,4 +23,16 @@ Los formularios conservan estado local. Las funciones `*Payload` de `types/` sep
 
 `types/encuesta.ts` define Request/Response, validaciones y funciones puras de capacidades. `clients/surveys.ts` conoce los endpoints y decodifica respuestas; reutiliza fetch a través del cliente HTTP existente. `hooks/useSurveys.ts` coordina consultas, mutaciones e invalidaciones con React Query. Los organismos representan el formulario, la asistencia personal y el listado. SurveysPage compone esas piezas y filtra eventos autorizados sin sustituir la validación del servidor.
 
-No se implementa MVVM móvil en React ni se agregan capas vacías. Los contextos y providers existentes conservan identidad y caché por usuario. No se modifica el backend ni se activa la excepción geográfica web en esta etapa.
+No se implementa MVVM móvil en React ni se agregan capas vacías. Los contextos y providers existentes conservan identidad y caché por usuario.
+
+## Recepción de asistencia
+
+`AttendancePage` resuelve permisos y responsables; `AttendanceConsole` compone la lectura de QR, la confirmación y la lista de asistentes. El servicio `services/attendance.ts` valida las respuestas con Zod; `hooks/useAttendance.ts` coordina consultas, mutación e invalidación. `QrInput` y `services/qrReader.ts` aíslan cámara e imagen, con importación dinámica.
+
+La política geográfica y la excepción de canal pertenecen al backend. El frontend no decide ubicación ni envía coordenadas: solo envía el QR, el UUID de operación y la marca temporal. El canal se identifica en el servidor por el `client_id` del access token verificado; la web no puede simular esa decisión con cabeceras o campos del cuerpo.
+
+## Rendimiento y recursos
+
+Se midió el build de producción antes de optimizar. Las páginas se cargan de forma diferida (`lazy`/`Suspense`), el lector QR (`@zxing/browser`) se importa solo al usarlo y la caché de React Query se comparte por sujeto autenticado con `staleTime`. `IdentityProvider` memoiza el valor de identidad para no invalidar consumidores por cambios ajenos.
+
+No se agregaron `memo`, `useMemo` ni `useCallback` sin una medición que lo justifique, ni paginación donde la lista no lo requiere. Los efectos de cámara tienen limpieza explícita. La cobertura de navegador real y los diagramas finales se completan en la etapa 4.
