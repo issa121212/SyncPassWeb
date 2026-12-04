@@ -64,3 +64,16 @@ Solo después de aprobar los tests se añadieron los modelos C4 C1–C3, la matr
 La evidencia se encuentra en `evidence/testing-summary.json` y `evidence/views/`, y se puede regenerar con los scripts documentados. La IA no crea evidencia de Figma, Cognito, cámara física o EC2 que no haya ejecutado. El prompt de Figma es trabajo preparado, no una entrega del prototipo.
 
 Fuentes técnicas consultadas: [Browser Mode](https://vitest.dev/guide/browser/), [pruebas de componentes](https://vitest.dev/guide/browser/component-testing) y [proveedor Playwright](https://vitest.dev/config/browser/playwright). La configuración final se contrastó con las APIs de las versiones instaladas.
+
+## Auditoría posterior de documentación y evidencia
+
+La revisión del 4 de diciembre contrastó los ocho documentos principales con
+código y contratos; encontró pendientes desactualizados de Figma y cámara.
+Se consolidaron en la matriz actual con un único enlace y selección interna
+de vistas, separando funcionalidad implementada, evidencia y backlog futuro.
+
+Las pruebas añadidas cubren proyectos y casos de navegador antes no cubiertos.
+No se crearon pruebas repetidas solo para aumentar el número. El ensayo físico
+lo realizó el usuario; el asistente observó el estado del participante en PC.
+La actualización de CORS EC2 se hizo tras autorización explícita, con respaldo
+privado y comprobaciones. No se exportaron tokens ni contraseñas al repositorio.

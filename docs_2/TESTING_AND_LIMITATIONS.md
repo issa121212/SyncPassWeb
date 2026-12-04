@@ -1,5 +1,11 @@
 # Pruebas y limitaciones — etapa 4
 
+> Registro histórico. Los resultados y pendientes vigentes se consolidan en
+> [WEB_REVIEW_2026-12-04.md](WEB_REVIEW_2026-12-04.md) y la
+> [matriz actual](VIEWS_AND_BACKLOG.md). Las afirmaciones de pendiente siguientes
+> describen su fecha original, no invalidan los ensayos posteriores. El enlace
+> único de Figma proporcionado por el equipo está registrado en la matriz.
+
 Este documento conserva los resultados de la etapa 4. La ejecución posterior,
 con la corrección de caché y 116 pruebas locales, se registra por separado en
 [FINAL_VALIDATION.md](FINAL_VALIDATION.md).

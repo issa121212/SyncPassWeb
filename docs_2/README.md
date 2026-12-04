@@ -14,7 +14,7 @@ La guía de lectura principal está en el [README del proyecto](../README.md#doc
 | [RUN_AND_DEPLOYMENT.md](RUN_AND_DEPLOYMENT.md)           | Ejecución local, entorno, Cognito, Vercel, EC2 y CORS |
 | [GITFLOW.md](GITFLOW.md)                                 | Ramas, revisión y entregas                            |
 | [AI_WORKFLOW.md](AI_WORKFLOW.md)                         | Trabajo verificable con IA                            |
-| [FIGMA_PROMPT.md](FIGMA_PROMPT.md)                       | Solicitud del prototipo pendiente                     |
+| [FIGMA_PROMPT.md](FIGMA_PROMPT.md)                       | Prompt conservado y enlace del prototipo              |
 
 ## Caso, prompts y evidencias
 
@@ -25,13 +25,18 @@ La guía de lectura principal está en el [README del proyecto](../README.md#doc
 
 ## Resultados y pendientes
 
+La [revisión ampliada del 4 de diciembre](WEB_REVIEW_2026-12-04.md) registra
+123 pruebas locales y 9 de Chromium aprobadas, 80,93 % de líneas y 81,03 % de
+ramas. Separa las comprobaciones públicas reales de los flujos con HTTP y
+sesiones controladas. Los resultados siguientes se conservan como históricos.
+
 La ejecución nueva de cierre está en [FINAL_VALIDATION.md](FINAL_VALIDATION.md):
 116 pruebas Node/jsdom y siete Chromium aprobadas, con 72,48 % de líneas.
 Los números siguientes corresponden al registro histórico de la etapa 4.
 
 Se registran 115 pruebas Node/jsdom y 7 de Chromium aprobadas. La cobertura Node/jsdom es 70,73 % de líneas; no se mezcla con Chromium ni JUnit del backend. Los comandos, denominadores y límites están en TESTING_AND_LIMITATIONS.md. Esta reorganización no afirma nuevas pruebas de infraestructura.
 
-Figma, cámara física, más navegadores, comprobación de recepción web sin GPS en EC2 y ensayos con tokens reales siguen identificados como pendientes. Las funcionalidades implementadas no se confunden con cambios ya publicados en producción.
+El enlace Figma y el ensayo físico de cámara/recepción de Preview están registrados en la matriz y la revisión ampliada. Siguen pendientes comprobaciones específicas de evaluación, más navegadores y los casos allí enumerados. La implementación y la Preview no se confunden con main publicado.
 
 ## Contenido conservado
 

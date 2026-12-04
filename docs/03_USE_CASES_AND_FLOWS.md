@@ -4,7 +4,7 @@
 
 Docente crea → participante se inscribe → recepción registra → participante responde → docente consulta.
 
-La inscripción, la recepción y las encuestas son pasos distintos. El estado de presencia proviene del backend. La etapa 3 integra la recepción web sin GPS mediante una excepción de canal en el backend; no se afirma que el circuito completo se haya ensayado contra Cognito o EC2 reales.
+La inscripción, la recepción y las encuestas son pasos distintos. El estado de presencia proviene del backend. La recepción web sin GPS usa una excepción explícita de canal en el backend. El 4 de diciembre se ensayaron acceso, recepción y encuesta en la Preview con API real; cada resultado observado o comunicado se distingue en la [validación ampliada](../docs_2/WEB_REVIEW_2026-12-04.md).
 
 ## Acceso y tareas de coordinación
 
@@ -119,3 +119,36 @@ Browser Mode y los modelos C4 están en ../docs_2/TESTING_AND_LIMITATIONS.md y A
 Una lista con datos de caché no demuestra conexión actual. La información recibida puede quedar visible junto al aviso de error.
 
 Guía operativa: [RUN_AND_DEPLOYMENT.md](../docs_2/RUN_AND_DEPLOYMENT.md). Los mensajes y estados no sustituyen las comprobaciones de permisos en el servidor.
+
+## CU-06: acceso fallido o sesión interrumpida
+
+Actor: persona que intenta entrar o usuario cuya sesión deja de ser válida.
+
+1. La raíz ofrece Continuar con Cognito; no recoge contraseñas en un formulario propio.
+2. Si no se puede abrir el login, se informa y se habilita reintento conservando destino.
+3. Si Cognito rechaza la cuenta o sus credenciales, no existe un login exitoso de la web.
+4. Si falla el retorno OIDC y no hay sesión vigente, AuthBoundary muestra recuperación hacia inicio.
+5. Si la API rechaza una operación con 401, no se simula guardado: el usuario debe recuperar su acceso.
+
+La confirmación de cuenta, MFA y recuperación externa se rigen por Cognito y no
+se presentan como pantallas implementadas dentro de SyncPassWeb.
+
+## CU-07: backend inaccesible o cámara no disponible
+
+Si el catálogo falla, se muestra error y se permite actualizar; datos cacheados
+no son una lectura nueva. Si una escritura pierde la conexión, puede haber
+llegado al servidor: actualizar antes de repetir una creación y reutilizar la
+captura/UUID cuando el flujo de recepción permite reintento. No hay cola offline web.
+
+La cámara requiere HTTPS y permiso. Si falla, se ofrece imagen del QR; esa
+alternativa tampoco confirma presencia sin API. La foto se decodifica localmente;
+se envía el texto QR, no el archivo de imagen. Al salir se liberan recursos.
+
+## Ensayo físico complementario
+
+PC: participante2 con QR visible. Moto g82: recepción desde la misma Preview web.
+Evento: Prueba B. El usuario confirmó lectura y presencia desde cámara física;
+el asistente actualizó el PC y observó dos inscritos, un presente y encuesta
+habilitada. El usuario informó reescaneo sin aumento del contador y respuesta
+y actualización de encuesta reflejadas. No se atribuye a este ensayo un CRUD
+docente completo ni el logout externo de todos los dispositivos.

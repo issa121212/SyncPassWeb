@@ -14,7 +14,7 @@ SyncPassWeb adapta los flujos de SyncPass al navegador con React, TypeScript, Wo
 
 Incluye sesión OIDC/PKCE, dashboards por capacidades, CRUD de proyectos y eventos, inscripciones, QR personal, recepción confirmada y respuesta/consulta de encuestas. Los docentes administran sus proyectos; ADMIN tiene capacidades administrativas; recepción registra asistencia; el participante se inscribe y responde con presencia confirmada. Los roles adicionales no se pierden por tener un dashboard principal.
 
-La documentación describe el código de la entrega y sus comprobaciones, no garantiza que cada cambio esté publicado en Vercel o activo en EC2. La habilitación operativa de recepción web sin GPS y los ensayos reales están identificados como pendientes.
+La documentación describe el código de la entrega y sus comprobaciones, no garantiza que cada cambio esté publicado en Vercel o activo en EC2. La recepción web se comprobó realmente en la Preview de develop el 4 de diciembre de 2026; el detalle y la procedencia de cada observación están en la [validación ampliada](../docs_2/WEB_REVIEW_2026-12-04.md). Esto no equivale a publicar develop en producción.
 
 ## Diferencias respecto a Android
 
@@ -39,7 +39,7 @@ No hay actualización push entre ambos clientes: refrescar o invalidar consultas
 
 No incluye CRUD de usuarios, recintos locales web, cancelación individual de inscripción, PWA/cola offline, analítica o exportaciones no definidas por el contrato. No se promete SLA, disponibilidad absoluta sin conexión ni impacto del negocio medido.
 
-El prototipo Figma no está acreditado por existir capturas. Más navegadores, cámara física, activación de canal web y ensayos de infraestructura siguen el [backlog verificable](../docs_2/VIEWS_AND_BACKLOG.md).
+El equipo proporcionó un enlace único de Figma con selección de vistas dentro del mismo archivo. Capturas y prototipo son evidencias distintas; la correspondencia y el [backlog verificable](../docs_2/VIEWS_AND_BACKLOG.md) separan implementación, ensayos realizados y comprobaciones de evaluación pendientes.
 
 ## Requerimientos funcionales y trazabilidad
 
@@ -74,3 +74,18 @@ Los criterios no equivalen a una auditoría completa de accesibilidad o rendimie
 ## Ejecución y publicación
 
 Vercel publica dist como SPA. El backend compartido se administra por separado en EC2. Variables públicas, callback, CORS y comprobación de rutas están en [RUN_AND_DEPLOYMENT.md](../docs_2/RUN_AND_DEPLOYMENT.md); el flujo de integración está en [GITFLOW.md](../docs_2/GITFLOW.md).
+
+## Criterios de aceptación y estado de la entrega
+
+- Sesión: sin login válido no se montan las páginas privadas ni sus consultas.
+- Roles: una capacidad visual no sustituye el permiso comprobado por el servidor.
+- Gestión: éxito únicamente después de respuesta válida de API; se conserva borrador ante errores.
+- Asistencia: inscripción y presencia son distintas; repetir captura no debe duplicar al mismo participante/evento.
+- Encuesta: requiere presencia confirmada; permite recuperar y actualizar la respuesta.
+- Coherencia: los cambios entre dispositivos se observan al actualizar, no mediante push.
+- Calidad: 123 pruebas locales y 9 Chromium aprobadas; 80,93 % de líneas y 81,03 % de ramas en la revisión registrada.
+
+La Preview de develop revisada corresponde a `c81f754`; producción permanecía
+en main `7d62391`. Las pruebas añadidas en esta rama no cambian el código
+funcional servido por esa Preview. Main se prepara únicamente después de
+revisión y aprobación de develop. La cobertura no garantiza ausencia de fallos.

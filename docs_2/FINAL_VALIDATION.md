@@ -1,5 +1,11 @@
 # Registro de validación de cierre
 
+> Registro histórico. Los resultados y pendientes vigentes se consolidan en
+> [WEB_REVIEW_2026-12-04.md](WEB_REVIEW_2026-12-04.md) y la
+> [matriz actual](VIEWS_AND_BACKLOG.md). Las afirmaciones de pendiente siguientes
+> describen su fecha original, no invalidan los ensayos posteriores. El enlace
+> único de Figma proporcionado por el equipo está registrado en la matriz.
+
 Fecha de revisión: 3 de diciembre de 2026, America/Santiago. Base actualizada:
 `b1513b0` de origin/develop (PR #17). Código comprobado:
 `973211a6e0c6610123d98fa553da94df4988e4ea`; los ajustes posteriores son
@@ -185,12 +191,11 @@ demuestra que Vercel publique el commit de esta rama. La identificación del
 commit desplegado y la validación posterior a la entrega aprobada siguen
 pendientes. No se eliminaron registros para limpiar los ensayos.
 
-### Referencia Figma pendiente
+### Referencia Figma actualizada
 
-El equipo proporcionó [SyncPass Mobile Design System en Figma Make](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System).
-La lectura automatizada no pudo abrirlo. Por su nombre no se atribuye como
-prototipo web aprobado: falta confirmar alcance, acceso del evaluador y enlace
-del diseño/prototipo web antes de asignar frames en la matriz.
+El enlace único proporcionado por el equipo y la selección de vistas se registran
+en [VIEWS_AND_BACKLOG.md](VIEWS_AND_BACKLOG.md). La falta de inspección automática
+no permite afirmar que el archivo no sea web por su nombre.
 
 ## Entrega condicionada
 

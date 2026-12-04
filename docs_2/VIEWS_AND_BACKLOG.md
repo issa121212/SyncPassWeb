@@ -1,64 +1,76 @@
-# Vistas implementadas, evidencia y backlog
+# Trazabilidad visual y backlog de SyncPassWeb
 
-## Cómo leer esta matriz
+## Cómo revisar el prototipo
 
-Las capturas provienen de Chromium y del código real, usando cuentas y respuestas ficticias. Son evidencia visual de implementación, no una reconstrucción de un prototipo aprobado. El enlace de Figma todavía no se proporcionó: el prototipo queda pendiente para todas las vistas, con [prompt de preparación](FIGMA_PROMPT.md).
+El enlace único proporcionado por el equipo es
+[Figma de SyncPass](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System). Abrirlo y seleccionar dentro la vista que
+se desee comparar. No se requiere una URL distinta por frame. El nombre del
+archivo no determina por sí solo su alcance; el equipo indicó que contiene
+las vistas correspondientes. Queda por comprobar acceso del evaluador y
+correspondencia visual completa; no se afirma una inspección automatizada de Figma.
 
-| Vista / ruta                           | Funcionalidad implementada                                                   | Evidencia                                                                                                              | Pendiente específico                                                   |
-| -------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Login `/`                              | Acceso Cognito y manejo de error; protección de rutas                        | [Login](evidence/views/01-login.png)                                                                                   | Ensayo real de login/logout y enlace de Figma                          |
-| Callback `/auth/callback`              | Procesamiento OIDC y estado de carga                                         | Código `auth/config.ts` y pruebas de retorno seguro                                                                    | No tiene vista final independiente ni captura de callback real         |
-| Inicio docente/ADMIN `/app`            | Accesos de coordinación según capacidades                                    | [Docente](evidence/views/02-dashboard-docente.png)                                                                     | ADMIN comparte layout; no se afirma captura separada por rol           |
-| Inicio participante `/app`             | Actividades, inscripciones y encuestas                                       | [Participante](evidence/views/06-dashboard-participante.png)                                                           | Ensayo con cuenta real                                                 |
-| Inicio estudiante/recepción `/app`     | Eventos y recepción; capacidades adicionales si es multirrol                 | [Recepción](evidence/views/08-dashboard-recepcion.png)                                                                 | Ensayo con cuenta real                                                 |
-| Proyectos `/app/proyectos`             | Consulta, CRUD, validación y restricciones por responsable                   | [Listado](evidence/views/03-proyectos.png), [formulario](evidence/views/05-formulario-proyecto.png)                    | Recorrido CRUD real en API y Figma                                     |
-| Eventos `/app/eventos`                 | Consulta, búsqueda, CRUD, cancelación y bloqueo de eliminación con historial | [Eventos](evidence/views/04-eventos.png)                                                                               | Datos reales, estados y comprobación de permisos en backend desplegado |
-| Inscripciones `/app/inscripciones`     | Consulta personal, inscripción, estado de presencia y QR                     | [Inscripciones y QR](evidence/views/07-inscripciones-qr.png)                                                           | No incluye cola offline web                                            |
-| Recepción `/app/asistencias`           | Selección de evento, lectura por cámara/imagen, confirmación y asistentes    | [Recepción confirmada](evidence/views/09-recepcion-confirmada.png)                                                     | Activación web sin GPS, tokens reales y cámara física                  |
-| Encuesta personal `/app/encuestas`     | Presencia, precarga, respuesta/actualización y borrador ante error           | [Confirmación](evidence/views/10-encuesta-participante.png), [error móvil](evidence/views/12-encuesta-movil-error.png) | Ensayo real contra API                                                 |
-| Consulta de encuestas `/app/encuestas` | Respuestas, puntuaciones y comentarios autorizados                           | [Docente](evidence/views/11-encuestas-docente.png)                                                                     | No hay estadísticas o exportaciones inventadas                         |
-| Encuestas multirrol `/app/encuestas`   | Respuesta y consulta disponibles al mismo tiempo                             | [Multirrol](evidence/views/13-encuestas-multirrol.png)                                                                 | Ensayo con cuentas reales multirrol                                    |
-| Sección restringida `/app/:module`     | Mensaje de sección inexistente/no autorizada y retorno                       | [Sin capacidad](evidence/views/14-seccion-no-disponible.png)                                                           | No sustituye el 403 de la API                                          |
-| Ruta desconocida                       | Regreso seguro mediante Wouter                                               | Prueba de navegador del historial                                                                                      | No se presenta como una página 404 independiente                       |
-
-El callback y los estados de carga/error no se describen como módulos de negocio adicionales. Los formularios de crear/editar reutilizan organismos y diálogos; no se cuentan como páginas enrutadas independientes.
+Las capturas siguientes se obtuvieron del código en Chromium con datos
+ficticios. No son exportaciones de Figma ni fotografías del ensayo real.
 
 ## Trazabilidad de cierre
 
-Revisión de base: `b1513b0` de `origin/develop`. «Validado» en esta matriz
-significa automatización con API e identidad controladas; la validación real
-contra EC2 y la comparación con Figma siguen pendientes. No se recibió ningún
-enlace definitivo de diseño o prototipo, ni se verificó el acceso del evaluador.
+| ID / vista a seleccionar en Figma         | Rol y ruta                                                | Código                                                                            | Captura implementada                                            | Estado y límite                                                                                             |
+| ----------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| WEB-01 Acceso                             | Público, `/`                                              | [LoginPage](../src/pages/LoginPage.tsx)                                           | [01 login](evidence/views/01-login.png)                         | Implementado; login real observado. Recuperación de cuenta/MFA completos no ensayados.                      |
+| WEB-02 Retorno de login                   | Sesión, `/auth/callback`                                  | [config OIDC](../src/auth/config.ts)                                              | Sin captura final separada: transición                          | Implementado y retorno real observado; no es un módulo de negocio adicional.                                |
+| WEB-03 Inicio docente/ADMIN               | Coordinación, `/app`                                      | [DashboardDocente](../src/pages/DashboardDocente.tsx)                             | [02 docente](evidence/views/02-dashboard-docente.png)           | Implementado; ADMIN comparte composición. No hay captura ADMIN independiente.                               |
+| WEB-04 Inicio participante                | Participante, `/app`                                      | [DashboardParticipante](../src/pages/DashboardParticipante.tsx)                   | [06 participante](evidence/views/06-dashboard-participante.png) | Implementado y sesión real de participante2 observada.                                                      |
+| WEB-05 Inicio recepción                   | Estudiante/voluntario, `/app`                             | [DashboardEstudiante](../src/pages/DashboardEstudiante.tsx)                       | [08 recepción](evidence/views/08-dashboard-recepcion.png)       | Implementado; sesión real de recepción observada.                                                           |
+| WEB-06 Listado de proyectos               | Docente/responsable o ADMIN, `/app/proyectos`             | [ProjectsPage](../src/pages/ProjectsPage.tsx)                                     | [03 proyectos](evidence/views/03-proyectos.png)                 | CRUD, búsqueda y permisos probados con HTTP controlado; no nuevo CRUD real completo en este ensayo.         |
+| WEB-07 Crear/editar proyecto              | Coordinación, diálogo                                     | [ProjectForm](../src/components/organisms/projects/ProjectForm.tsx)               | [05 formulario](evidence/views/05-formulario-proyecto.png)      | Validación, borrador, conflicto y doble envío comprobados. Misma forma para crear/editar.                   |
+| WEB-08 Eventos                            | Consulta autenticada y gestión autorizada, `/app/eventos` | [EventsPage](../src/pages/EventsPage.tsx)                                         | [04 eventos](evidence/views/04-eventos.png)                     | Catálogo real observado; CRUD/cancelación probados con datos controlados.                                   |
+| WEB-09 Crear/editar/cancelar evento       | Docente responsable/ADMIN, diálogo                        | [EventForm](../src/components/organisms/events/EventForm.tsx)                     | Sin captura específica; 04 contextualiza el listado             | Implementado y probado; falta imagen específica del formulario y confirmación, no el código del formulario. |
+| WEB-10 Inscripciones y QR                 | Participante, `/app/inscripciones`                        | [RegistrationsPage](../src/pages/RegistrationsPage.tsx)                           | [07 QR](evidence/views/07-inscripciones-qr.png)                 | QR personal y estado real observados; no publica QR de la cuenta real.                                      |
+| WEB-11 Cámara y confirmación de recepción | Docente/ADMIN/voluntario, `/app/asistencias`              | [AttendanceConsole](../src/components/organisms/attendance/AttendanceConsole.tsx) | [09 confirmada](evidence/views/09-recepcion-confirmada.png)     | Cámara física y confirmación comunicadas por usuario; presencia observada en PC.                            |
+| WEB-12 Lista de asistentes y reescaneo    | Recepción autorizada, `/app/asistencias`                  | [AttendancePage](../src/pages/AttendancePage.tsx)                                 | [09 recepción](evidence/views/09-recepcion-confirmada.png)      | Usuario confirmó reescaneo sin duplicar: un presente. No prueba todas las carreras concurrentes.            |
+| WEB-13 Responder/actualizar encuesta      | Participante con presencia, `/app/encuestas`              | [PersonalSurvey](../src/components/organisms/surveys/PersonalSurvey.tsx)          | [10 respuesta](evidence/views/10-encuesta-participante.png)     | Guardado y actualización reflejados según ensayo informado por usuario.                                     |
+| WEB-14 Consulta de encuestas              | Docente responsable/ADMIN, `/app/encuestas`               | [SurveyResponses](../src/components/organisms/surveys/SurveyResponses.tsx)        | [11 docente](evidence/views/11-encuestas-docente.png)           | Implementada y probada; no se atribuye al asistente inspección real de dos docentes.                        |
+| WEB-15 Error y borrador móvil             | Participante, `/app/encuestas`                            | [SurveyForm](../src/components/organisms/surveys/SurveyForm.tsx)                  | [12 error móvil](evidence/views/12-encuesta-movil-error.png)    | Rechazo, conservación y reintento automatizados; no es pérdida real de conexión del teléfono.               |
+| WEB-16 Cuenta multirrol                   | Capacidades acumuladas, `/app/encuestas`                  | [SurveysPage](../src/pages/SurveysPage.tsx)                                       | [13 multirrol](evidence/views/13-encuestas-multirrol.png)       | Implementado y automatizado; ensayo real de cuenta multirrol no realizado aquí.                             |
+| WEB-17 Sección restringida                | Sesión sin capacidad, `/app/:module`                      | [ModulePage](../src/pages/ModulePage.tsx)                                         | [14 restringida](evidence/views/14-seccion-no-disponible.png)   | Guarda de UI comprobada; no sustituye autorización de API.                                                  |
+| WEB-18 Navegación y adaptación            | Todos los roles, rutas privadas                           | [DashboardLayout](../src/components/templates/DashboardLayout.tsx)                | 02, 06, 08 y 12 anteriores                                      | Historial, foco y anchos 320/844 px comprobados; teclado virtual y auditoría WCAG completa pendientes.      |
 
-| Vista o función             | Roles autorizados                                                           | Ruta web                             | Archivo principal                                                                           | Frame o recorrido de Figma | Estado                                                       | Evidencia                                                         | Pendiente                                         |
-| --------------------------- | --------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- | ------------------------------------------------- |
-| Acceso y retorno            | Público / sesión OIDC                                                       | `/`, `/auth/callback`                | `src/pages/LoginPage.tsx`, `src/auth/config.ts`                                             | No proporcionado           | Implementado; validación automatizada parcial                | Browser Mode: acceso protegido y retorno; tests de session        | Login/logout real y Figma                         |
-| Dashboard                   | Docente, ADMIN, participante, estudiante/voluntario; capacidades acumuladas | `/app`                               | `src/auth/DashboardEntry.tsx` y `src/pages/Dashboard*.tsx`                                  | No proporcionado           | Implementado y validado con fixtures                         | Tests dashboards; capturas 02, 06 y 08                            | Cuentas reales y Figma                            |
-| Proyectos y formulario      | Docente; ADMIN incluye capacidad docente                                    | `/app/proyectos`                     | `src/pages/ProjectsPage.tsx`, `src/components/organisms/projects/ProjectForm.tsx`           | No proporcionado           | Implementado; validación real pendiente                      | Capturas 03 y 05; prueba de invalidación de caché                 | CRUD controlado, propiedad entre docentes y Figma |
-| Eventos y formulario        | Consulta según sesión; gestión docente/ADMIN y responsable                  | `/app/eventos`                       | `src/pages/EventsPage.tsx`, `src/components/organisms/events/EventForm.tsx`                 | No proporcionado           | Implementado y validado con fixtures                         | Tests events; captura 04                                          | API real y Figma                                  |
-| Inscripción y QR            | Participante, también en cuenta multirrol                                   | `/app/inscripciones`                 | `src/pages/RegistrationsPage.tsx`                                                           | No proporcionado           | Implementado y validado con fixtures                         | Tests registrations; captura 07                                   | API real y Figma                                  |
-| Recepción y asistentes      | Estudiante/voluntario, docente responsable, ADMIN                           | `/app/asistencias`                   | `src/pages/AttendancePage.tsx`, `src/components/organisms/attendance/AttendanceConsole.tsx` | No proporcionado           | Implementado y validado con fixtures                         | Tests attendance; Browser Mode con QR real por imagen; captura 09 | Excepción OAuth web en EC2, cámara física y Figma |
-| Responder encuesta          | Participante con presencia confirmada                                       | `/app/encuestas`                     | `src/components/organisms/surveys/PersonalSurvey.tsx`                                       | No proporcionado           | Implementado y validado con fixtures                         | Tests surveys; capturas 10 y 12                                   | API real y Figma                                  |
-| Consultar encuestas         | Docente responsable, ADMIN                                                  | `/app/encuestas`                     | `src/components/organisms/surveys/SurveyResponses.tsx`                                      | No proporcionado           | Implementado y validado con fixtures                         | Tests surveys; capturas 11 y 13                                   | Propiedad con dos docentes y Figma                |
-| Carga, vacío, error y éxito | Según capacidad de la página                                                | Rutas anteriores                     | `src/components/atoms/PageLoading.tsx` y organismos de cada página                          | No proporcionado           | Implementado; estados cubiertos según escenario automatizado | Tests de páginas, error/borrador móvil                            | Revisión visual completa y Figma                  |
-| Sección no disponible       | Sesión sin capacidad requerida                                              | `/app/:module` y páginas con guardas | `src/pages/ModulePage.tsx`                                                                  | No proporcionado           | Implementado y validado con fixtures                         | Browser Mode; captura 14                                          | Rechazo real por rol y Figma                      |
-| Ruta desconocida            | Público o sesión                                                            | Ruta no reconocida                   | `src/App.tsx`                                                                               | No proporcionado           | Implementado y validado en Chromium                          | Historial y retorno seguro                                        | Recarga desplegada en Vercel                      |
+Las capturas reutilizadas se indican: no se presenta una misma imagen como
+evidencia de estados visuales diferentes. Las filas sin captura requieren una
+imagen específica si el evaluador exige cobertura visual exhaustiva.
 
-No se identifican vistas «prototipadas, pendientes de implementación» porque
-no se recibió el prototipo. Analítica, exportaciones y registro offline web
-permanecen fuera del alcance actual. Los formularios y estados son partes de
-las páginas, no rutas adicionales.
+## Hechos comprobados y evidencia
 
-## Backlog de entrega
+- Pruebas actuales: 123 locales y 9 Chromium; métricas y alcance en
+  [WEB_REVIEW_2026-12-04.md](WEB_REVIEW_2026-12-04.md).
+- Login y lectura reales en Preview develop `c81f754`, distintos de producción main `7d62391`.
+- CORS de Preview corregido en Spring Boot, conservando producción y localhost.
+- Cámara física, asistencia y reescaneo: confirmación del usuario más presencia
+  observada en PC para Prueba B. Encuesta y actualización: confirmadas por usuario.
+- No se suben credenciales, tokens, coordenadas ni el QR real reutilizable.
 
-| Prioridad | Trabajo pendiente                                                     | Evidencia para cerrarlo                                                  |
-| --------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Alta      | Configurar o verificar excepción web en EC2 conservando ENFORCE móvil | Registrar configuración no secreta y resultados con ambos clientes OAuth |
-| Alta      | Ensayar flujo compartido con API real y datos de prueba               | Inscripción, presencia, encuesta y consulta coherentes en web/Android    |
-| Alta      | Confirmar login, logout, callback y recarga interna en Vercel         | Ejecución real sin registrar tokens ni contraseñas                       |
-| Media     | Figma de las vistas y estados                                         | Enlace del prototipo y correspondencia con esta matriz                   |
-| Media     | Cámara física, teclado virtual, zoom y más navegadores                | Dispositivo/navegador, escenario y resultado documentados                |
-| Futura    | Paginación si la cantidad de datos lo exige                           | Medición de tamaño y decisión de UX                                      |
-| Futura    | Exportaciones o analítica de encuestas                                | Requisitos y contrato definidos antes de implementarlos                  |
+## Backlog de validación y entrega
 
-Los pendientes no se marcan como hechos por existir un mock o una captura. Esta etapa no añade registro offline, encuestas estadísticas ni funcionalidades fuera del contrato del backend.
+| ID    | Pendiente                                  | Criterio para cerrarlo                                                                                          |
+| ----- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| EV-01 | Acceso externo a Figma y comparación final | Evaluador abre el enlace único y encuentra cada vista; revisar correspondencia y diferencias.                   |
+| EV-02 | Capturas específicas faltantes             | Añadir editor de evento, confirmaciones y estados propios que no tienen imagen individual, con datos ficticios. |
+| EV-03 | Logout real y recuperación de acceso       | Ensayar cierre Cognito y acceso posterior; cuenta no confirmada/MFA solo si el entorno lo utiliza.              |
+| EV-04 | Ampliar compatibilidad                     | Safari/Firefox, permiso de cámara denegado, teclado virtual, zoom y lector de pantalla.                         |
+| EV-05 | Responsabilidad con dos docentes reales    | Un segundo docente no puede modificar o consultar gestión de recursos ajenos; no sustituir por test de UI.      |
+| EV-06 | Integración final de entrega               | Revisar PR a develop; después aprobar paso a main, verificar commit de producción y repetir smoke test.         |
+
+Login de Preview, cámara física y encuesta ya no se presentan como completamente
+pendientes. Esos ensayos tampoco cierran automáticamente todos los casos del backlog.
+
+## Backlog futuro de producto: no implementado
+
+| ID    | Propuesta                                         | Alcance actual                                                                         |
+| ----- | ------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| BF-01 | Paginación o virtualización si aumenta el volumen | Sin páginas por decisión actual de UX; evaluar antes de introducirlas.                 |
+| BF-02 | Exportación y analítica de encuestas              | Se muestran respuestas del contrato, sin agregados o exportación nueva.                |
+| BF-03 | Cola offline/PWA web                              | No existe; las escrituras requieren API disponible.                                    |
+| BF-04 | QR firmado con caducidad                          | No existe en la entrega; el QR actual depende de receptor autenticado y reglas de API. |
+
+Estos elementos no son botones ocultos ni tareas ya hechas en código. No se
+incorporan nuevas funcionalidades por documentarlas como propuestas.
