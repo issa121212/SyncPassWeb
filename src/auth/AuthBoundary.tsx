@@ -1,8 +1,8 @@
 import { useAuth } from 'react-oidc-context'
-import { Outlet } from 'react-router-dom'
-import PageLoading from '../components/PageLoading'
+import type { ReactNode } from 'react'
+import PageLoading from '../components/atoms/PageLoading'
 
-export default function AuthBoundary() {
+export default function AuthBoundary({ children }: { children: ReactNode }) {
   const auth = useAuth()
   if (auth.isLoading || auth.activeNavigator) return <PageLoading fullScreen />
   // A failed background refresh should not hide an otherwise valid session.
@@ -30,5 +30,5 @@ export default function AuthBoundary() {
         </section>
       </main>
     )
-  return <Outlet />
+  return <>{children}</>
 }

@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useIdentity } from '../auth/useIdentity'
 import { useProjects } from '../hooks/useProjects'
-import { errorMessage } from '../services/http'
+import { errorMessage } from '../clients/http'
 import type { Proyecto } from '../types/proyecto'
-import Modal from '../components/Modal'
-import ProjectForm from '../components/projects/ProjectForm'
-import ProjectCard from '../components/projects/ProjectCard'
-import PageLoading from '../components/PageLoading'
+import Modal from '../components/molecules/Modal'
+import ProjectForm from '../components/organisms/projects/ProjectForm'
+import ProjectCard from '../components/organisms/projects/ProjectCard'
+import PageLoading from '../components/atoms/PageLoading'
 
 export default function ProjectsPage() {
   const { roles } = useIdentity()

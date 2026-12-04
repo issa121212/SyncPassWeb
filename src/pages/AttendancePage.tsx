@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useIdentity } from '../auth/useIdentity'
 import { useEvents } from '../hooks/useEvents'
 import { canManageProject } from '../types/evento'
-import { errorMessage } from '../services/http'
-import AttendanceConsole from '../components/attendance/AttendanceConsole'
-import PageLoading from '../components/PageLoading'
+import { errorMessage } from '../clients/http'
+import AttendanceConsole from '../components/organisms/attendance/AttendanceConsole'
+import PageLoading from '../components/atoms/PageLoading'
 export default function AttendancePage() {
   const { roles } = useIdentity()
   if (!roles.some((role) => ['DOCENTE', 'ADMIN', 'VOLUNTARIO'].includes(role)))

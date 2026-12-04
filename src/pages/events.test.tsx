@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event'
 import EventsPage from './EventsPage'
 import QueryProvider from '../providers/QueryProvider'
 import { useIdentity } from '../auth/useIdentity'
-import { createHttpClient } from '../services/http'
+import { createHttpClient } from '../clients/http'
 import { eventDefaults, eventPayload } from '../types/evento'
 import type { Evento } from '../types/evento'
 vi.mock('../auth/useIdentity', () => ({ useIdentity: vi.fn() }))

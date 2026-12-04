@@ -30,6 +30,7 @@ describe('Cognito groups and navigation', () => {
     expect(availableModules(['PARTICIPANTE']).map((module) => module.slug)).toEqual([
       'eventos',
       'inscripciones',
+      'encuestas',
     ])
   })
   it('never greets users by their subject identifier', () => {

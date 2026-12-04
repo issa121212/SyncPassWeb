@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'wouter'
 import { useIdentity } from '../auth/useIdentity'
 import { useEvents } from '../hooks/useEvents'
-import { errorMessage } from '../services/http'
-import EventCard from '../components/events/EventCard'
-import EventRegistration from '../components/events/EventRegistration'
-import PersonalQr from '../components/attendance/PersonalQr'
-import PageLoading from '../components/PageLoading'
+import { errorMessage } from '../clients/http'
+import EventCard from '../components/organisms/events/EventCard'
+import EventRegistration from '../components/organisms/events/EventRegistration'
+import PersonalQr from '../components/organisms/attendance/PersonalQr'
+import PageLoading from '../components/atoms/PageLoading'
 
 const noAction = () => {}
 
@@ -16,7 +16,7 @@ export default function RegistrationsPage() {
       <section>
         <h1 className="mb-3 text-3xl font-bold">Sección no disponible</h1>
         <p className="text-muted">Las inscripciones están disponibles para participantes.</p>
-        <Link to="/app" className="mt-5 inline-block text-primary underline">
+        <Link href="/app" className="mt-5 inline-block text-primary underline">
           Volver al inicio
         </Link>
       </section>
@@ -71,7 +71,7 @@ function MyRegistrations() {
             <p className="text-sm leading-7 text-muted">
               Busca una actividad y participa en tu comunidad.
             </p>
-            <Link to="/app/eventos" className="mt-5 inline-block text-primary underline">
+            <Link href="/app/eventos" className="mt-5 inline-block text-primary underline">
               Explorar eventos
             </Link>
           </section>

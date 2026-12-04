@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'wouter'
 import { useIdentity } from '../auth/useIdentity'
 import { canAccess, modules } from '../config/navigation'
 
@@ -13,7 +13,7 @@ export default function ModulePage() {
         <p className="text-sm leading-7 text-muted">
           Esta sección no existe o no está disponible para tu rol.
         </p>
-        <Link className="mt-6 inline-block text-sm text-primary underline" to="/app">
+        <Link className="mt-6 inline-block text-sm text-primary underline" href="/app">
           Volver al inicio →
         </Link>
       </section>
@@ -36,7 +36,7 @@ export default function ModulePage() {
         <p className="text-sm leading-7 text-muted">
           La conexión con los datos se incorporará en la siguiente etapa.
         </p>
-        <Link className="mt-6 inline-block text-sm text-primary underline" to="/app">
+        <Link className="mt-6 inline-block text-sm text-primary underline" href="/app">
           Volver al inicio →
         </Link>
       </section>
