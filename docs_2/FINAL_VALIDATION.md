@@ -137,8 +137,6 @@ formulario de satisfacción/utilidad habilitado. No se envió ninguna encuesta
 ni se alteraron inscripciones o asistencias. La persistencia de una respuesta
 nueva y la consulta posterior del docente siguen pendientes.
 
-### Referencia Figma pendiente de contraste
-
 ### Recorrido manual estudiante / recepción
 
 Tras el inicio manual del usuario se observó el dashboard de estudiante /
