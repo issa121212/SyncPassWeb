@@ -281,3 +281,53 @@ test('la ruta de encuestas rechaza recepción y un error de logout permite reint
     .toHaveTextContent('No se pudo cerrar la sesión. Inténtalo nuevamente.')
   await expect.element(page.getByRole('button', { name: 'Cerrar sesión' })).toBeEnabled()
 })
+
+test('las vistas de cada rol caben a 320 px y mantienen controles utilizables al rotar', async () => {
+  const routes = [
+    {
+      roles: ['DOCENTE'] as const,
+      paths: ['/app', '/app/proyectos', '/app/eventos', '/app/encuestas'],
+    },
+    {
+      roles: ['PARTICIPANTE'] as const,
+      paths: ['/app', '/app/eventos', '/app/inscripciones', '/app/encuestas'],
+    },
+    { roles: ['VOLUNTARIO'] as const, paths: ['/app', '/app/asistencias'] },
+  ]
+  for (const { roles, paths } of routes) {
+    session([...roles])
+    for (const path of paths) {
+      navigate(path)
+      await page.viewport(320, 640)
+      await render(<App />)
+      await expect.element(page.getByRole('main')).toBeVisible()
+      await expect.element(page.getByRole('button', { name: 'Cerrar sesión' })).toBeEnabled()
+      // Let the lazy page replace its loading fallback before measuring layout.
+      await expect.element(page.getByRole('main').getByRole('heading').first()).toBeVisible()
+      expect(document.documentElement.scrollWidth, `${roles}: ${path}`).toBeLessThanOrEqual(320)
+      await page.viewport(844, 390)
+      await expect.element(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
+      expect(document.documentElement.scrollWidth, `horizontal: ${path}`).toBeLessThanOrEqual(844)
+      await cleanup()
+    }
+  }
+})
+
+test('un fallo al abrir Cognito conserva el destino y permite reintentar el acceso', async () => {
+  session(['PARTICIPANTE'], { authenticated: false })
+  navigate('/app/inscripciones')
+  vi.mocked(useAuth().signinRedirect).mockRejectedValueOnce(new Error('Conexión de prueba'))
+  await render(<App />)
+  await page.getByRole('button', { name: 'Continuar con Cognito' }).click()
+  await expect
+    .element(page.getByRole('alert'))
+    .toHaveTextContent(
+      'No se pudo abrir el inicio de sesión. Comprueba tu conexión e inténtalo de nuevo.',
+    )
+  await expect.element(page.getByRole('button', { name: 'Continuar con Cognito' })).toBeEnabled()
+  await page.getByRole('button', { name: 'Continuar con Cognito' }).click()
+  expect(useAuth().signinRedirect).toHaveBeenLastCalledWith({
+    state: { returnTo: '/app/inscripciones' },
+  })
+  await expect.element(page.getByRole('button', { name: 'Abriendo Cognito…' })).toBeDisabled()
+})
