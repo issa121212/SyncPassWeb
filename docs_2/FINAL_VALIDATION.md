@@ -153,8 +153,6 @@ pendientes el ensayo web sin GPS con respuesta confirmada, reintento real y
 verificación desde participante/docente. La existencia de consultas aprobadas
 no convierte esas escrituras pendientes en resultados comprobados.
 
-### Enlace Figma por verificar
-
 ### Inscripción controlada autorizada
 
 El usuario creó «prueba fin» (evento 21), dejó la cuenta participante abierta
@@ -167,6 +165,25 @@ Tras pulsar Inscribirme, el servidor confirmó la inscripción y la vista mostr�
 e «Inscripción confirmada». No se infiere presencia ni se declara asistencia
 registrada. La cuenta se identifica por su rol de prueba, sin publicar sus
 datos personales o QR. La captura/registro de asistencia aún está pendiente.
+
+### Ensayos adicionales reportados por el usuario
+
+El 3 de diciembre de 2026 el usuario informó haber creado eventos, respondido
+encuestas y cargado imágenes con QR válidos e inválidos, con funcionamiento
+correcto según su observación. Aclaró que realizó las pruebas en localhost
+y después abrió Vercel, donde observó la misma información.
+
+Se registra como testimonio de validación manual del usuario, separado de los
+recorridos observados por el asistente y de las pruebas con servicios
+simulados. No se proporcionaron los IDs de todos los recursos, resultados
+HTTP, capturas anonimizadas ni detalle de cada rechazo/confirmación. Por ello
+no se atribuye prueba específica de idempotencia, geocerca Android,
+propiedad entre docentes o configuración OAuth a este reporte.
+
+La coincidencia de información respalda el uso de datos compartidos, pero no
+demuestra que Vercel publique el commit de esta rama. La identificación del
+commit desplegado y la validación posterior a la entrega aprobada siguen
+pendientes. No se eliminaron registros para limpiar los ensayos.
 
 ### Referencia Figma pendiente
 
