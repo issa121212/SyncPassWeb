@@ -122,8 +122,6 @@ resuelto para estas lecturas. Siguen pendientes escrituras controladas, otros
 roles, propiedad entre dos docentes y Figma. El cambio de infraestructura fue
 realizado por el usuario, no por esta rama.
 
-### Referencia de Figma recibida
-
 ### Recorrido manual participante
 
 El usuario cambió de cuenta y se observó el dashboard participante. La
