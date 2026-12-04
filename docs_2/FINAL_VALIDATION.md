@@ -103,6 +103,29 @@ roles no se declaran aprobados. No se inspeccionaron ni copiaron tokens.
 
 ### Enlace recibido
 
+### Revalidación tras ajuste CORS por el usuario
+
+El usuario agregó el origen local en API Gateway. El nuevo preflight de
+`/api/proyectos` devolvió HTTP 200 con Allow-Origin `http://localhost:5173`,
+Allow-Headers `authorization,content-type` y Allow-Methods `*`.
+
+Al recargar `/app/proyectos`, la sesión docente se restauró y cargaron cinco
+proyectos y su perfil sin el error anterior. Se consultó el catálogo de
+eventos, con fechas y acciones; se observaron botones de eliminación
+deshabilitados en registros con historial, sin intentar eliminarlos. La página
+de recepción permitió consultar asistentes de un evento existente. La página
+de encuestas cargó el selector de actividades; no se verificaron respuestas
+de una actividad concreta.
+
+Estos son resultados manuales del frontend local contra la API configurada,
+no del despliegue Vercel. No se guardaron, cancelaron ni eliminaron registros,
+ni se registraron asistencias. El bloqueo CORS observado inicialmente quedó
+resuelto para estas lecturas. Siguen pendientes escrituras controladas, otros
+roles, propiedad entre dos docentes y Figma. El cambio de infraestructura fue
+realizado por el usuario, no por esta rama.
+
+### Referencia de Figma recibida
+
 El equipo proporcionó [SyncPass Mobile Design System en Figma Make](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System).
 La lectura automatizada no pudo abrirlo. Por su nombre no se atribuye como
 prototipo web aprobado: falta confirmar alcance, acceso del evaluador y enlace
