@@ -139,6 +139,24 @@ nueva y la consulta posterior del docente siguen pendientes.
 
 ### Referencia Figma pendiente de contraste
 
+### Recorrido manual estudiante / recepción
+
+Tras el inicio manual del usuario se observó el dashboard de estudiante /
+recepción, con enlaces a eventos y asistencias. No ofrecía proyectos,
+inscripciones ni encuestas en su navegación. La página de recepción cargó el
+selector y los asistentes del evento existente 3, «Prueba de inscripción web».
+Mostró «El evento está cancelado o finalizado. Puedes consultar su asistencia»
+y no habilitó el lector ni el envío QR para ese estado.
+
+No se cambió el estado del evento ni se enviaron asistencias. Para completar
+el flujo de escritura se necesita identificar un evento abierto y una cuenta
+participante de prueba autorizados, conservando sus identificadores. Siguen
+pendientes el ensayo web sin GPS con respuesta confirmada, reintento real y
+verificación desde participante/docente. La existencia de consultas aprobadas
+no convierte esas escrituras pendientes en resultados comprobados.
+
+### Enlace Figma por verificar
+
 El equipo proporcionó [SyncPass Mobile Design System en Figma Make](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System).
 La lectura automatizada no pudo abrirlo. Por su nombre no se atribuye como
 prototipo web aprobado: falta confirmar alcance, acceso del evaluador y enlace
