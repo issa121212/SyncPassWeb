@@ -124,6 +124,23 @@ realizado por el usuario, no por esta rama.
 
 ### Referencia de Figma recibida
 
+### Recorrido manual participante
+
+El usuario cambió de cuenta y se observó el dashboard participante. La
+navegación ya no ofrecía proyectos ni recepción. Se consultaron las
+inscripciones y se generó visualmente el QR personal sin copiar su contenido
+ni conservar capturas con el QR.
+
+La lista distinguió «Asistencia registrada» de «Asistencia pendiente de
+registrar». En encuestas se seleccionó el evento existente 10, sin presencia:
+la pantalla indicó que recepción debe confirmarla y no ofreció enviar una
+respuesta. En el evento existente 4 mostró presencia confirmada y el
+formulario de satisfacción/utilidad habilitado. No se envió ninguna encuesta
+ni se alteraron inscripciones o asistencias. La persistencia de una respuesta
+nueva y la consulta posterior del docente siguen pendientes.
+
+### Referencia Figma pendiente de contraste
+
 El equipo proporcionó [SyncPass Mobile Design System en Figma Make](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System).
 La lectura automatizada no pudo abrirlo. Por su nombre no se atribuye como
 prototipo web aprobado: falta confirmar alcance, acceso del evaluador y enlace
