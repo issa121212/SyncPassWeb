@@ -74,3 +74,29 @@ Los diálogos de confirmación de eliminación y cancelación existentes se cons
 El participante se inscribe con el QR del evento si estado y cupos lo permiten. Inscribir no confirma presencia. El servidor puede inscribir implícitamente durante recepción si hay cupos; no se exige una inscripción manual previa en todos los casos.
 
 El QR personal identifica a su titular y se aplica al evento elegido por recepción. El prefijo histórico ESTUDIANTE no convierte al participante en recepción. Los formatos vinculados a evento deben coincidir con el destino. El QR no lleva access tokens ni garantiza firma/caducidad; puede copiarse y depende de un receptor autorizado.
+
+## Casos de identidad y sesión
+
+| Caso                                              | Comportamiento y límite                                                                                                                             |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cuenta inexistente o contraseña incorrecta        | Cognito no completa la autenticación. La web no crea una sesión de negocio ni sustituye ese rechazo por un usuario local.                           |
+| Cuenta sin confirmar o recuperación de contraseña | Depende de los flujos y configuración de Cognito. No se implementa una gestión propia de contraseñas en React. No se ensayaron todos esos desafíos. |
+| Sin grupos reconocidos                            | Una identidad ya autenticada se presenta como PARTICIPANTE; no se convierte en docente o ADMIN. El backend aplica su propia normalización.          |
+| Sesión local vencida                              | RequireAuth devuelve al acceso y conserva un destino seguro bajo /app.                                                                              |
+| Renovación fallida con token local aún vigente    | AuthBoundary no oculta una sesión todavía válida solo por un error de renovación; la API puede rechazarla y mostrar el error.                       |
+| API devuelve 401                                  | La operación no se confirma. Se pide cerrar sesión y volver a ingresar; no se promete una renovación transparente exitosa.                          |
+| API devuelve 403                                  | Puede faltar rol o responsabilidad. Un 403 de CORS debe diagnosticarse aparte de un rechazo de negocio.                                             |
+| Cambio de cuenta                                  | QueryProvider se recrea por sub para no compartir la caché de negocio entre identidades.                                                            |
+| Cerrar sesión                                     | Primero se elimina la sesión local y después se navega al logout de Cognito. No significa revocación inmediata de todos los JWT ya emitidos.        |
+
+La web no ofrece un formulario propio de alta de usuarios ni asignación de roles.
+Que Hosted UI muestre una opción de registro depende de Cognito; no se declara
+un registro público completo ensayado en esta entrega.
+
+## Alcance de la idempotencia observada
+
+El reintento de una captura conserva su UUID; un nuevo escaneo puede tener otro
+UUID. El backend también reconoce la presencia ya registrada para el mismo
+participante/evento. En el ensayo físico de Prueba B el usuario repitió lectura
+y confirmación y comunicó que el contador permaneció en un presente. Eso no
+acredita todas las carreras concurrentes ni todos los conflictos de UUID.

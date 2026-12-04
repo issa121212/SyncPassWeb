@@ -58,11 +58,21 @@ La documentación principal adaptada a web está en `docs/`:
 
 El [índice complementario de docs_2](docs_2/README.md) reúne tecnologías, IA, pruebas, vistas/backlog, ejecución/despliegue, Gitflow, Figma, caso, prompts y evidencias.
 
-Para ejecutar Chromium, instalarlo antes con `npx playwright install chromium`; ver [Browser Mode y reportes](docs_2/TESTING_AND_LIMITATIONS.md). El prototipo Figma y el ensayo operativo contra EC2 se identifican como pendientes.
+Para ejecutar Chromium, instalarlo antes con `npx playwright install chromium`; ver [Browser Mode y reportes](docs_2/TESTING_AND_LIMITATIONS.md). La [revisión ampliada](docs_2/WEB_REVIEW_2026-12-04.md) registra pruebas automatizadas y ensayo real de Preview, cámara y asistencia, con sus límites.
 
 La [matriz de trazabilidad](docs_2/VIEWS_AND_BACKLOG.md#trazabilidad-de-cierre)
 relaciona roles, rutas, código y evidencias. El [registro de cierre](docs_2/FINAL_VALIDATION.md)
-distingue las comprobaciones nuevas de los ensayos pendientes. Los enlaces al
-archivo de diseño y al prototipo navegable deben ser proporcionados por el equipo.
+distingue las comprobaciones nuevas de los ensayos pendientes. El [enlace único de Figma](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System) fue proporcionado por el equipo; las vistas se seleccionan dentro del archivo y se comparan con la matriz.
 
 La documentación describe la entrega funcional y distingue el código implementado de lo publicado o ensayado en producción. Utilizar datos ficticios o anonimizados en demostraciones, sin publicar tokens, contraseñas ni claves.
+
+## Estado de validación actual
+
+123 pruebas locales y 9 Chromium aprobadas; cobertura de líneas 80,93 % y
+ramas 81,03 %. Build, lint y formato correctos. El ensayo de Preview incluyó
+login real, cámara física, confirmación de asistencia, reescaneo sin duplicados
+y encuesta/actualización; el informe distingue observación directa de reporte del usuario.
+
+La Preview develop (`c81f754`) y producción main (`7d62391`) eran distintas al
+revisarlas. Esta documentación y las pruebas nuevas se integran primero en
+develop mediante PR; no constituyen una publicación automática en producción.

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "base_develop": "c81f7547b2d0d87c0d316205d323cf151c4fb43d",
+  "branch": "fix/revision-integral-web",
+  "unit": {
+    "passed": 123,
+    "failed": 0,
+    "files": 14
+  },
+  "chromium": {
+    "passed": 9,
+    "failed": 0,
+    "files": 1
+  },
+  "coverage_node_jsdom": {
+    "lines": {
+      "total": 745,
+      "covered": 603,
+      "skipped": 0,
+      "pct": 80.93
+    },
+    "statements": {
+      "total": 830,
+      "covered": 657,
+      "skipped": 0,
+      "pct": 79.15
+    },
+    "functions": {
+      "total": 290,
+      "covered": 230,
+      "skipped": 0,
+      "pct": 79.31
+    },
+    "branches": {
+      "total": 833,
+      "covered": 675,
+      "skipped": 0,
+      "pct": 81.03
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "live_validation": {
+    "preview_commit": "c81f754",
+    "production_commit": "7d62391",
+    "event_name": "Prueba B",
+    "event_id": 6,
+    "presence_after_refresh": 1,
+    "registered_after_refresh": 2,
+    "camera": "User confirmed physical camera and scan",
+    "presence": "Assistant observed participant page after refetch",
+    "rescan": "User reported present count remained 1",
+    "survey": "User reported response and update reflected"
+  },
+  "secrets_exported": false,
+  "figma": "https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System",
+  "limits": "No complete real second-teacher authorization test, other browsers, virtual keyboard, complete Cognito recovery or exhaustive Figma inspection."
+}

@@ -1,9 +1,7 @@
 # Sistema de componentes — Atomic Design
 
 La [matriz de trazabilidad de cierre](../docs_2/VIEWS_AND_BACKLOG.md#trazabilidad-de-cierre)
-relaciona cada vista con sus roles, ruta, archivo y evidencia. Los enlaces
-definitivos al diseño y al prototipo Figma siguen pendientes del equipo,
-incluida su comprobación de acceso para el evaluador.
+relaciona cada vista con sus roles, ruta, archivo y evidencia. El equipo proporcionó un enlace único de Figma para elegir las vistas dentro del archivo. La matriz lo registra sin exigir un enlace distinto por frame; el acceso del evaluador y la correspondencia final deben revisarse visualmente.
 
 Se conserva React, TypeScript, Tailwind y la identidad visual existente. Atomic Design organiza componentes por su responsabilidad visual, sin dividir cada etiqueta HTML ni introducir archivos que solo reexportan otro componente.
 
@@ -82,3 +80,19 @@ No se necesita cámara para mostrar QR personal. Abrir una cámara exige permiso
 ## Límites de rendimiento
 
 El cliente tiene timeout y cancelación y no repite escrituras automáticamente. No existe un benchmark de carga ni una promesa de renderizado instantáneo. Las listas dependen del tamaño de respuesta del servidor y no implementan virtualización/paginación completa. Si la API falla, los datos de caché pueden seguir visibles con advertencia, pero una escritura no se considera confirmada sin servidor.
+
+## Prototipo y evidencia visual de la entrega
+
+[Abrir el prototipo Figma proporcionado por el equipo](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System).
+Su nombre de archivo no se utiliza para descartarlo como evidencia web. El
+equipo indicó que contiene las vistas seleccionables; esta revisión no afirma
+haber inspeccionado automáticamente todas ellas ni el acceso de un evaluador externo.
+
+La [matriz](../docs_2/VIEWS_AND_BACKLOG.md) enlaza las catorce capturas
+existentes y el código correspondiente. Para evaluar, abrir ese único Figma,
+seleccionar la vista indicada y compararla con su captura. Callback, confirmaciones
+y variantes sin captura específica se identifican expresamente; no se inventan imágenes.
+
+La cámara física fue utilizada por el usuario en Moto g82/Chrome desde Preview;
+el asistente observó después la presencia en el PC. No se generaliza ese ensayo
+a Safari, Firefox, permiso denegado o todos los estados del teclado virtual.

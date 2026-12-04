@@ -9,7 +9,7 @@ Las páginas en `pages/` son vistas enrutadas. `components/templates/DashboardLa
 ## Límites de código
 
 - `auth/`: OIDC, identidad, expiración, retorno seguro y cierre de sesión.
-- `providers/`: recursos compartidos de sesión e identidad, incluido el cliente de caché aislado por usuario.
+- `providers/`: QueryProvider y cliente de caché aislado por sujeto autenticado. IdentityProvider y su Context están físicamente en `auth/`.
 - `hooks/`: coordinación reutilizable entre vistas, React Query y servicios.
 - `clients/`: cliente HTTP centralizado, autenticado y reutilizable, y cliente de encuestas con contratos validados.
 - `services/`: contratos de comunicación de dominio y validación de respuestas.
@@ -83,7 +83,7 @@ flowchart LR
 
 La consulta de claves JWKS puede usar caché; no implica un login nuevo por cada petición. No se afirma que API Gateway tenga un autorizador adicional configurado. CORS permite orígenes del navegador; no sustituye autenticación ni permisos.
 
-Este modelo describe la arquitectura documentada y configurada en los repositorios. La etapa 4 no inspecciona ni modifica el despliegue vivo de EC2, sus certificados o la integración de API Gateway.
+Este modelo distingue código e infraestructura. La revisión posterior comprobó endpoints públicos y acceso real desde Preview, y añadió su origen al CORS de Spring en EC2 con autorización. No fue una auditoría completa de red ni de certificados; no se afirma que API Gateway sea la única entrada técnicamente accesible.
 
 ## C3 — Componentes internos del frontend
 
@@ -141,4 +141,20 @@ No existe Room, JPA, una base local de negocio ni cola offline en este contenedo
 
 La implementación oficial está en Backend/ del repositorio SyncPass; fs2-api es su nombre funcional. Es un monolito Spring Boot por capas, no un servidor embebido en Vercel. controller recibe HTTP; dto define contratos; service contiene casos de uso y transacciones; repository accede mediante JPA; model define entidades; domain expresa errores de negocio; mapper convierte datos sin consultas; exception traduce errores a HTTP; security/config verifica JWT y configura CORS/OpenAPI; integration conecta con Cognito.
 
-EventoService concentra CRUD/catálogo; InscripcionService maneja inscripción; AsistenciaService maneja recepción; EventoConsultaService compone proyecciones; EncuestaService gestiona encuestas. Swagger/OpenAPI pertenece al backend. Esta descripción no afirma que el JAR de EC2 ya corresponda a la última revisión de GitHub.
+EventoService concentra CRUD/catálogo; InscripcionService maneja inscripción; AsistenciaService maneja recepción; EventoConsultaService compone proyecciones; EncuestaService gestiona encuestas. Swagger/OpenAPI pertenece al backend. La modificación de CORS de esta revisión cambió configuración privada, no el JAR. No se deduce la identidad binaria del backend a partir de un login o de una respuesta HTTP; esa trazabilidad corresponde a la evidencia de despliegue del repositorio backend.
+
+## Responsabilidad única y dependencias verificadas
+
+La View web es la composición de pages y componentes. Los hooks coordinan
+consultas y acciones; Context comparte identidad; los adaptadores services/clients
+conocen contratos HTTP; types contiene tipos y esquemas Zod. No hay DAO ni
+ViewModel de Android en React. Esto se defiende como arquitectura por capas,
+no como una aplicación Kotlin con MVVM ni un conjunto de microservicios.
+
+Hilt pertenece a Android. Los providers React no implementan un contenedor Hilt:
+aportan valores y recursos al árbol. Atomic Design describe composición visual,
+no autorización ni organización de la base de datos.
+
+Los modelos C1, C2 y C3 anteriores corresponden al sistema web, sus contenedores
+y sus componentes internos. Se conservan en este documento principal, sin
+crear una segunda arquitectura contradictoria en docs_2.

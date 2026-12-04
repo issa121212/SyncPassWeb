@@ -142,9 +142,9 @@ GET de encuestas devuelve un array de `EncuestaEventoResponse`: id, eventoId, es
 
 Las claves de consultas son `attendance/eventId`, `personal-qr`, `survey-personal/eventId` y `surveys/eventId`, dentro de la caché por sujeto autenticado. Las lecturas reciben AbortSignal; las escrituras no se reintentan automáticamente.
 
-## Pendiente de otras etapas
+## Estado operativo y evidencia
 
-`ATTENDANCE_WEB_CLIENT_IDS` se configura en el backend de EC2 usando los identificadores de App Clients definidos en Cognito; no es una variable que se configure dentro de Cognito. La activación y la comprobación con tokens reales siguen pendientes operativamente. Browser Mode y los modelos C4 ya se incorporan en la etapa 4, con los límites descritos en ../docs_2/TESTING_AND_LIMITATIONS.md.
+`ATTENDANCE_WEB_CLIENT_IDS` se configura en el backend de EC2 usando los identificadores de App Clients definidos en Cognito; no es una variable que se configure dentro de Cognito. La recepción real desde la Preview se confirmó el 4 de diciembre. Las solicitudes reales usaron la sesión del navegador sin extraer sus tokens. Browser Mode sigue utilizando identidad y HTTP controlados: no se confunden esas dos evidencias. Ver [revisión ampliada](../docs_2/WEB_REVIEW_2026-12-04.md).
 
 ## Ejemplos de gestión e inscripción
 
@@ -197,3 +197,23 @@ El ejemplo de escaneo y el contrato de encuesta están en sus secciones anterior
 CORS autoriza orígenes de navegador; no reemplaza JWT ni bloquea por sí solo Postman. Producción usa HTTPS y cabeceras nosniff, no-referrer y X-Frame-Options DENY definidas en vercel.json. Estas cabeceras no equivalen a una auditoría completa ni a una CSP.
 
 Los QR son identificadores de participante, sin firma o caducidad criptográfica. La operación exige un receptor autorizado, pero el código puede copiarse. No incluir secretos en variables VITE_, logs, capturas ni ejemplos. Las credenciales de PostgreSQL y claves PEM permanecen en la infraestructura privada.
+
+## Diagnóstico de Preview, CORS y Swagger
+
+El callback registrado para la Preview es su origen más `/auth/callback`;
+el cierre de sesión utiliza origen más `/`. Ambos deben coincidir con Cognito.
+El origen sin barra final debe estar permitido tanto en API Gateway como en
+Spring Boot. Un preflight que devuelve `Invalid CORS request` puede proceder
+de Spring aunque Gateway agregue Access-Control-Allow-Origin.
+
+En esta revisión se corrigió esa lista privada y se verificó preflight 200
+para Preview, localhost y producción, manteniendo 403 para un origen ajeno.
+Esto no convierte CORS en autorización: clientes externos aún requieren JWT
+y permisos de negocio. No se habilitó un origen comodín para resolver el problema.
+
+Swagger del backend está en
+[Swagger UI](https://yw4llkw0lb.execute-api.us-east-1.amazonaws.com/swagger-ui/index.html)
+y su contrato en
+[OpenAPI](https://yw4llkw0lb.execute-api.us-east-1.amazonaws.com/v3/api-docs).
+Ambos respondieron 200 en la revisión; consultar la interfaz no equivale a
+ejecutar todos los métodos ni a incorporar Swagger dentro del frontend React.

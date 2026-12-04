@@ -39,6 +39,8 @@ App Client web configurado en el mismo pool que Android, con Authorization Code,
 - Logout local: http://localhost:5173/
 - Callback producción: https://syncpassweb.vercel.app/auth/callback
 - Logout producción: https://syncpassweb.vercel.app/
+- Callback Preview: https://syncpassweb-git-develop-pet-sitter.vercel.app/auth/callback
+- Logout Preview: https://syncpassweb-git-develop-pet-sitter.vercel.app/
 
 La URI debe coincidir exactamente. No utilizar callback Android en la web ni combinar https://http://. Un dominio preview diferente necesita su autorización específica; no asumir que todas las URLs de Vercel quedan permitidas.
 
@@ -71,7 +73,7 @@ En EC2 se comprueba el servicio y sus logs con systemctl/journalctl. La renovaci
 Configurar en el backend los App Clients Android y web en AWS_COGNITO_ALLOWED_CLIENT_IDS. Registrar orígenes exactos en CORS_ALLOWED_ORIGINS, por ejemplo:
 
 ```dotenv
-CORS_ALLOWED_ORIGINS=http://localhost:5173,https://syncpassweb.vercel.app
+CORS_ALLOWED_ORIGINS=http://localhost:5173,https://syncpassweb.vercel.app,https://syncpassweb-git-develop-pet-sitter.vercel.app
 CORS_ENABLED=true
 CORS_ALLOW_CREDENTIALS=false
 CORS_ALLOWED_HEADERS=Authorization,Content-Type
@@ -104,8 +106,24 @@ En AWS Academy se debe controlar el presupuesto. EC2, almacenamiento e IPv4 pued
 
 La API debe tener configurado el App Client web como cliente permitido y en ATTENDANCE_WEB_CLIENT_IDS, excluyendo el cliente Android. Mantener ATTENDANCE_GEO_MODE=ENFORCE para Android. La variable de excepción se define en el entorno del backend, no dentro de Cognito.
 
-La implementación de esa excepción en GitHub no demuestra que esté activa en EC2. Su activación y el ensayo con tokens reales siguen pendientes operativamente. No habilitar AUDIT para solucionar un rechazo web. Ver [contratos y reglas de canal](../docs/API_ENDPOINTS.md).
+La implementación por sí sola no demuestra activación. En la revisión del 4 de diciembre se confirmó recepción real desde la Preview y presencia visible en el PC. Los resultados y límites están en [WEB_REVIEW_2026-12-04.md](WEB_REVIEW_2026-12-04.md). No habilitar AUDIT para solucionar un rechazo web. Ver [contratos y reglas de canal](../docs/API_ENDPOINTS.md).
 
 ## Herramientas de pruebas
 
 La ejecución de Browser Mode, su URL completa con token local, el visor interactivo, el reporte HTML y cobertura están centralizados en [TESTING_AND_LIMITATIONS.md](TESTING_AND_LIMITATIONS.md). Estos tokens locales del visor no son access tokens de Cognito.
+
+## Preview validada y distinción de producción
+
+En Vercel se observó Source `develop`, commit `c81f754`, Ready, para
+`https://syncpassweb-git-develop-pet-sitter.vercel.app`. Producción seguía en
+`main`, commit `7d62391`. No se promovió la Preview ni se fusionó main.
+
+La Preview requiere acceso de Vercel antes del login Cognito cuando su
+protección está habilitada. No se desactivó esa protección para el ensayo.
+El cliente Cognito web es `4pp1hrlitnamn0pl2es7e8ejmn`, un identificador público.
+Las URLs deben autorizarse en ese cliente, no en un cliente React antiguo.
+
+El preflight falló inicialmente porque faltaba el origen en Spring Boot aunque
+Gateway lo reconociera. Con autorización se conservó una copia privada del
+entorno y se añadió el origen exacto. Se reinició syncpass, se comprobó salud
+y lectura autenticada. No fue necesario reconstruir JAR ni migrar datos.

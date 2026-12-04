@@ -42,3 +42,20 @@ Si el servidor rechaza la operación, la interfaz conserva el formulario y muest
 useState conserva campos y selección; useRef protege acciones frente a pulsaciones inmediatas repetidas. React Query guarda los resultados remotos. El staleTime general es de 30 segundos y las escrituras no tienen reintento automático; la consulta de asistencia de encuesta usa staleTime=0 para comprobar presencia de nuevo.
 
 La caché vive en memoria y se recrea por sujeto autenticado. Las claves contienen la entidad/evento; no es obligatorio repetir el sub en todas las claves porque el proveedor ya aísla las cuentas. No copiar indiscriminadamente resultados a estados locales ni presentar una lista cacheada como disponibilidad actual del servidor.
+
+## Desconexión, cancelación y cambio de identidad
+
+Las lecturas reciben AbortSignal para cancelar trabajo que ya no corresponde.
+El cliente combina esa señal con un timeout de 20 segundos. No hay reintento
+automático de escrituras. Una respuesta incompatible se rechaza antes de
+entrar en la caché; no se transforma silenciosamente en una lista vacía exitosa.
+
+El flujo de captura conserva el UUID durante un reintento. La cámara tiene
+su propio ciclo de apertura y liberación. Ninguno de esos estados sobrevive
+como cola duradera al cierre de la pestaña. Los borradores de encuesta se
+conservan en memoria por actividad mientras la página permanece montada.
+
+La actualización desde otro dispositivo requiere refetch/invalidation o la
+acción Actualizar. En Prueba B el PC mostró inicialmente datos anteriores;
+al actualizar mostró asistencia registrada y enlace de encuesta. Es coherencia
+por consulta, no un canal de tiempo real ni una notificación push.
