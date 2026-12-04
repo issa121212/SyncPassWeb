@@ -20,7 +20,10 @@ export function useProjects() {
         (previous: Awaited<ReturnType<typeof service.list>> | undefined) =>
           previous ? [project, ...previous.filter((item) => item.id !== project.id)] : undefined,
       )
-      void client.invalidateQueries({ queryKey: ['projects'] })
+      return Promise.all([
+        client.invalidateQueries({ queryKey: ['projects'] }),
+        client.invalidateQueries({ queryKey: ['events'] }),
+      ])
     },
   })
   const remove = useMutation({
@@ -31,7 +34,10 @@ export function useProjects() {
         (previous: Awaited<ReturnType<typeof service.list>> | undefined) =>
           previous?.filter((item) => item.id !== id),
       )
-      void client.invalidateQueries({ queryKey: ['projects'] })
+      return Promise.all([
+        client.invalidateQueries({ queryKey: ['projects'] }),
+        client.invalidateQueries({ queryKey: ['events'] }),
+      ])
     },
   })
   return { projects, me, save, remove }
