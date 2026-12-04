@@ -60,4 +60,9 @@ El [índice complementario de docs_2](docs_2/README.md) reúne tecnologías, IA,
 
 Para ejecutar Chromium, instalarlo antes con `npx playwright install chromium`; ver [Browser Mode y reportes](docs_2/TESTING_AND_LIMITATIONS.md). El prototipo Figma y el ensayo operativo contra EC2 se identifican como pendientes.
 
+La [matriz de trazabilidad](docs_2/VIEWS_AND_BACKLOG.md#trazabilidad-de-cierre)
+relaciona roles, rutas, código y evidencias. El [registro de cierre](docs_2/FINAL_VALIDATION.md)
+distingue las comprobaciones nuevas de los ensayos pendientes. Los enlaces al
+archivo de diseño y al prototipo navegable deben ser proporcionados por el equipo.
+
 La documentación describe la entrega funcional y distingue el código implementado de lo publicado o ensayado en producción. Utilizar datos ficticios o anonimizados en demostraciones, sin publicar tokens, contraseñas ni claves.

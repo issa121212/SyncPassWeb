@@ -1,5 +1,9 @@
 # Pruebas y limitaciones — etapa 4
 
+Este documento conserva los resultados de la etapa 4. La ejecución posterior,
+con la corrección de caché y 116 pruebas locales, se registra por separado en
+[FINAL_VALIDATION.md](FINAL_VALIDATION.md).
+
 ## Estrategia
 
 Se conservan las pruebas unitarias y de componentes/páginas en Node y jsdom, y se añade un conjunto pequeño de recorridos complementarios en Chromium real mediante Vitest Browser Mode y el proveedor Playwright. No se trasladan ni se duplican las 115 pruebas existentes para aumentar la cantidad.

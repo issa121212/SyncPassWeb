@@ -1,5 +1,10 @@
 # Sistema de componentes — Atomic Design
 
+La [matriz de trazabilidad de cierre](../docs_2/VIEWS_AND_BACKLOG.md#trazabilidad-de-cierre)
+relaciona cada vista con sus roles, ruta, archivo y evidencia. Los enlaces
+definitivos al diseño y al prototipo Figma siguen pendientes del equipo,
+incluida su comprobación de acceso para el evaluador.
+
 Se conserva React, TypeScript, Tailwind y la identidad visual existente. Atomic Design organiza componentes por su responsabilidad visual, sin dividir cada etiqueta HTML ni introducir archivos que solo reexportan otro componente.
 
 ## Estructura aplicada
