@@ -101,8 +101,6 @@ por el equipo responsable; esta tarea no cambia backend ni API Gateway.
 Login y dashboard docente quedan observados; consultas remotas, CRUD y demás
 roles no se declaran aprobados. No se inspeccionaron ni copiaron tokens.
 
-### Enlace recibido
-
 ### Revalidación tras ajuste CORS por el usuario
 
 El usuario agregó el origen local en API Gateway. El nuevo preflight de
