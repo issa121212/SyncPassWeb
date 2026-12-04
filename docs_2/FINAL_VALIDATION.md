@@ -155,6 +155,21 @@ no convierte esas escrituras pendientes en resultados comprobados.
 
 ### Enlace Figma por verificar
 
+### Inscripción controlada autorizada
+
+El usuario creó «prueba fin» (evento 21), dejó la cuenta participante abierta
+y autorizó expresamente inscribirla y registrar una asistencia de prueba.
+El evento estaba EN_CURSO, con 10 cupos, 0 inscritos y 0 presentes. La fecha
+visible era 15-02-2026 a las 14:00; no se modificó esa configuración.
+
+Tras pulsar Inscribirme, el servidor confirmó la inscripción y la vista mostró
+1 inscrito, 0 presentes, «Ya estás inscrito», «Asistencia pendiente de registrar»
+e «Inscripción confirmada». No se infiere presencia ni se declara asistencia
+registrada. La cuenta se identifica por su rol de prueba, sin publicar sus
+datos personales o QR. La captura/registro de asistencia aún está pendiente.
+
+### Referencia Figma pendiente
+
 El equipo proporcionó [SyncPass Mobile Design System en Figma Make](https://www.figma.com/make/uPPTpKXtZsQYqNmkykbHjO/SyncPass-Mobile-Design-System).
 La lectura automatizada no pudo abrirlo. Por su nombre no se atribuye como
 prototipo web aprobado: falta confirmar alcance, acceso del evaluador y enlace
